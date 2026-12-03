@@ -60,6 +60,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .brand-mark .tui-icon { --tui-icon-size: 20px; }
 .brand h1 { font: var(--studio-title); letter-spacing: -.025em; }
+.brand-version { margin-block-start: 4px; color: var(--studio-muted); font: var(--studio-small); }
 .save-status {
   display: inline-flex;
   align-items: center;

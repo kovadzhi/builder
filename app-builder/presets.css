@@ -179,12 +179,18 @@
 .preset-dialog-content { padding: 4px 20px 16px; overflow: hidden auto; overscroll-behavior: contain; overflow-wrap: anywhere; }
 .preset-dialog-actions { justify-content: end; flex-wrap: wrap; border-block-start: 1px solid var(--studio-line); }
 .preset-dialog-actions .preset-error { flex-basis: 100%; }
+.preset-dialog-extra { margin-inline-end: auto; }
+.preset-simple-fields { display: grid; gap: 16px; }
+.preset-category-icon { --tui-avatar-icon-ink: var(--tui-background-accent-2); }
+.preset-category-icon-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
+.preset-category-preview { padding-block-end: 2px; }
 .preset-offer-fields, .preset-form-group { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .preset-offer-fields { display: grid; gap: 20px; }
 .preset-offer-fields > .preset-field + .preset-field { margin-block-start: -8px; }
 .preset-form-group > legend { margin-block-end: 12px; padding: 0; }
 .preset-image-grid, .preset-fields-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .preset-category { display: grid; gap: 8px; }
+.preset-category-hint { color: var(--studio-muted); font: var(--studio-small); }
 .preset-type-step { display: grid; gap: 8px; }
 .preset-type-choice {
   display: flex;

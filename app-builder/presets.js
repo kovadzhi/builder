@@ -7,7 +7,35 @@
     details: "Детали",
     product: "Товар",
   };
+  const presetTypes = { partners: "Партнеры и офферы", benefits: "Категории Выгоды" };
+  const benefitPresetId = "benefit-categories";
+  const benefitCategoryNames = {
+    "crown-circle": "Новые",
+    "fork-knife": "Еда",
+    airplane: "Путешествия",
+    "transport-auto": "Авто",
+    scissors: "Красота и уход",
+    "briefcase-medicine": "Здоровье",
+    roller: "Дом и ремонт",
+    "t-shirt": "Одежда",
+    "device-phone": "Электроника",
+    duck: "Детям",
+    "washing-machine": "Бытовая техника",
+    diamond: "Аксессуары",
+    animals: "Питомцам",
+    dumbell: "Спорт",
+    shoes: "Обувь",
+    "device-phone-cloud": "Онлайн-сервисы",
+    box: "Услуги и сервис",
+    flower: "Цветы и подарки",
+    "cap-academic": "Образование",
+    "crane-hook": "Недвижимость",
+    gamepad: "Хобби и развлечение",
+    taxi: "Транспорт",
+    "shopping-bag": "Маркетплейсы",
+  };
   const archiveFormat = "tui-app-builder-preset";
+  const blockedMessage = "Закройте другие вкладки конструктора и повторите попытку.";
   const byId = (id) => document.getElementById(id);
   const editor = byId("screen-editor");
   const workspace = byId("preset-workspace");
@@ -39,19 +67,45 @@
     ] };
   }
 
+  function makeBenefitsPreset(name, id = newId(), createdAt = Date.now(), categories = []) {
+    return { id, name, createdAt, type: "benefits", categories };
+  }
+
   function newId() {
     return crypto.randomUUID?.() ?? [...crypto.getRandomValues(new Uint32Array(2))].join("-");
   }
 
   function openDatabase() {
     database ??= new Promise((resolve, reject) => {
-      const request = indexedDB.open("tui-app-builder-presets", 1);
-      request.onupgradeneeded = () => {
-        const store = request.result.createObjectStore("presets", { keyPath: "id" });
-        store.add(makePreset("Партнеры и офферы", "partners-and-offers", 0));
+      let blocked = false;
+      const request = indexedDB.open("tui-app-builder-presets", 2);
+      request.onupgradeneeded = ({ oldVersion }) => {
+        const store = oldVersion === 0
+          ? request.result.createObjectStore("presets", { keyPath: "id" })
+          : request.transaction.objectStore("presets");
+        if (oldVersion === 0) store.add(makePreset(presetTypes.partners, "partners-and-offers", 0));
+        if (oldVersion < 2) {
+          const categories = Object.entries(benefitCategoryNames).map(([icon, name]) => ({ name, icon }));
+          store.add(makeBenefitsPreset(presetTypes.benefits, benefitPresetId, 1, categories));
+        }
+      };
+      request.onblocked = () => {
+        blocked = true;
+        reject(new Error(blockedMessage));
       };
       request.onerror = () => reject(request.error);
-      request.onsuccess = () => resolve(request.result);
+      request.onsuccess = () => {
+        const db = request.result;
+        if (blocked) {
+          db.close();
+          return;
+        }
+        db.onversionchange = () => {
+          db.close();
+          database = undefined;
+        };
+        resolve(db);
+      };
     }).catch((error) => {
       database = undefined;
       throw error;
@@ -77,8 +131,7 @@
           store.transaction.abort();
           return;
         }
-        edit(request.result);
-        store.put(request.result);
+        if (edit(request.result) !== false) store.put(request.result);
       };
       return request;
     });
@@ -135,6 +188,16 @@
     const preset = archive?.preset;
     const validId = (id) => typeof id === "string" && /^[a-z0-9-]+$/i.test(id);
     const nonemptyText = (value) => typeof value === "string" && value.trim().length > 0;
+    if (archive?.format !== archiveFormat || !nonemptyText(preset?.name)) throw new Error("Invalid preset archive");
+    if (archive.version === 2 && preset.type === "benefits" && Array.isArray(preset.categories) &&
+        preset.categories.every((category) => nonemptyText(category?.name) && typeof category.icon === "string" &&
+          Object.hasOwn(benefitCategoryNames, category.icon))) {
+      const categories = preset.categories.map(({ name, icon }) => ({ name: name.trim(), icon }));
+      if (categories.some(({ name }, index) => categories.slice(0, index).some((entry) => sameCategory(name, entry.name)))) {
+        throw new Error("Duplicate category names");
+      }
+      return makeBenefitsPreset(preset.name, newId(), Date.now(), categories);
+    }
     const optionalNumber = (value) => value === null || (Number.isFinite(value) && value >= 0);
     const validOffer = (offer) => offer && validId(offer.id) && Object.hasOwn(offerTypes, offer.type) &&
       (offer.type === "partner" ? Object.hasOwn(partnerTypes, offer.partnerType) : offer.partnerType === null) &&
@@ -145,7 +208,7 @@
       new Set(list.map(({ id }) => id)).size === list.length;
     const validPartner = (partner) => partner && validId(partner.id) && nonemptyText(partner.name) &&
       validRecords(partner.offers, validOffer);
-    if (archive?.format !== archiveFormat || archive.version !== 1 || !nonemptyText(preset?.name) ||
+    if (archive.version !== 1 || preset.type === "benefits" ||
         !Array.isArray(preset.categories) || !preset.categories.every(nonemptyText) ||
         !validRecords(preset.partners, validPartner)) {
       throw new Error("Invalid preset archive");
@@ -156,7 +219,8 @@
 
   async function downloadPreset(id) {
     const preset = await accessPresets("readonly", (store) => store.get(id));
-    const content = { format: archiveFormat, version: 1, preset: await mapPresetImages(preset, packImage) };
+    const benefits = preset.type === "benefits";
+    const content = { format: archiveFormat, version: benefits ? 2 : 1, preset: benefits ? preset : await mapPresetImages(preset, packImage) };
     const url = URL.createObjectURL(new Blob([JSON.stringify(content)], { type: "application/json" }));
     const link = element("a");
     link.href = url;
@@ -222,15 +286,21 @@
     return url;
   }
 
-  function avatar(name, logo, urls, size = "small") {
+  function squareAvatar(size, appearance, content) {
     const node = element("tui-avatar");
     node.dataset.shape = "square";
     node.dataset.size = size;
-    node.dataset.appearance = "info";
-    node.dataset.content = logo ? "image" : "initials";
-    node.dataset.initials = name.trim().slice(0, 1).toLocaleUpperCase("ru");
+    node.dataset.appearance = appearance;
+    node.dataset.content = content;
     node.setAttribute("aria-hidden", "true");
     const surface = element("span", "tui-avatar__surface");
+    node.append(surface);
+    return { node, surface };
+  }
+
+  function avatar(name, logo, urls, size = "small") {
+    const { node, surface } = squareAvatar(size, "info", logo ? "image" : "initials");
+    node.dataset.initials = name.trim().slice(0, 1).toLocaleUpperCase("ru");
     surface.append(element("span", "tui-avatar__initials"));
     if (logo) {
       const image = element("img", "tui-avatar__image");
@@ -238,7 +308,13 @@
       image.src = fileUrl(logo, urls);
       surface.append(image);
     }
-    node.append(surface);
+    return node;
+  }
+
+  function benefitAvatar(glyph) {
+    const { node, surface } = squareAvatar("small", "neutral", "icon");
+    node.className = "preset-category-icon";
+    surface.append(icon(glyph ? `benefit-${glyph}` : "preset-offer", "tui-avatar__icon"));
     return node;
   }
 
@@ -252,7 +328,7 @@
     return element("ul", "preset-records");
   }
 
-  function record(id, title, thumbnail, open, summary = "") {
+  function record(id, title, thumbnail, open, summary = "", trailingIcon = "chevron") {
     const item = element("li");
     const button = element("button", "preset-row");
     button.type = "button";
@@ -260,7 +336,8 @@
     const copy = element("span", "preset-row-copy");
     copy.append(element("strong", "", title));
     if (summary) copy.append(element("span", "", summary));
-    button.append(thumbnail, copy, icon("chevron", "preset-row-chevron"));
+    button.append(thumbnail, copy);
+    if (trailingIcon) button.append(icon(trailingIcon, "preset-row-chevron"));
     item.append(button);
     button.addEventListener("click", () => open(button));
     return item;
@@ -327,14 +404,27 @@
     } });
     const remove = action("Удалить пресет", { appearance: "flat-destructive", run: () => deletePreset(preset, remove.querySelector("button")) });
     const back = { label: "Пресеты", run: () => moveContent(showList(id).body, -1) };
-    const { heading, body } = showPage(preset.name, { actions: [download, remove], back });
-    const list = recordList();
-    body.append(error, element("h3", "preset-section-title", "Партнёры"), list);
-    for (const partner of preset.partners) {
-      list.append(record(`preset-partner-${partner.id}`, partner.name, avatar(partner.name, partner.logo, pageFiles), () => {
-        folderScroll = workspace.scrollTop;
-        showPartner(preset.id, partner.id);
-      }));
+    const actions = [download, remove];
+    const entries = element("div");
+    if (preset.type === "benefits") {
+      const add = action("Добавить категорию", { appearance: "primary-grayscale", glyph: "plus",
+        run: (event) => editBenefitCategory(id, entries, event.currentTarget) });
+      actions.push(add);
+    }
+    const { heading, body } = showPage(preset.name, { actions, back });
+    body.append(error);
+    if (preset.type === "benefits") {
+      drawBenefitCategories(entries, preset);
+      body.append(entries);
+    } else {
+      const list = recordList();
+      body.append(element("h3", "preset-section-title", "Партнёры"), list);
+      for (const partner of preset.partners) {
+        list.append(record(`preset-partner-${partner.id}`, partner.name, avatar(partner.name, partner.logo, pageFiles), () => {
+          folderScroll = workspace.scrollTop;
+          showPartner(preset.id, partner.id);
+        }));
+      }
     }
     workspace.scrollTop = returnTo ? folderScroll : 0;
     (byId(`preset-partner-${returnTo}`) ?? heading).focus({ preventScroll: true });
@@ -572,9 +662,11 @@
   }
 
   function openDialog(title, trigger) {
+    releaseFiles(dialogFiles);
     dialogTrigger = trigger;
     dialogTitle.textContent = title;
     dialogBack.hidden = true;
+    dialogBack.onclick = null;
     dialogContent.replaceChildren();
     dialogActions.replaceChildren();
     dialog.classList.remove("preset-offer-dialog");
@@ -591,11 +683,14 @@
   function createPreset(trigger) {
     openDialog("Новый пресет", trigger);
     const name = namedField("name", "Название пресета");
-    dialogContent.append(name.field);
+    const type = select("preset-type", presetTypes, "partners");
+    const fields = element("div", "preset-simple-fields");
+    fields.append(field("Тип пресета", type), name.field);
+    dialogContent.append(fields);
     setDialogActions("Создать", async () => {
       const title = readName(name.control);
       if (!title) return;
-      const preset = makePreset(title);
+      const preset = type.value === "benefits" ? makeBenefitsPreset(title) : makePreset(title);
       await accessPresets("readwrite", (store) => store.add(preset));
       presets.push(preset);
       listScroll = workspace.scrollTop;
@@ -605,6 +700,93 @@
     });
     dialog.showModal();
     name.control.focus();
+  }
+
+  function drawBenefitCategories(container, preset) {
+    const list = recordList();
+    preset.categories.forEach((category, index) => {
+      list.append(record(`preset-benefit-${index}`, category.name, benefitAvatar(category.icon),
+        (trigger) => editBenefitCategory(preset.id, container, trigger, category), "", null));
+    });
+    container.replaceChildren(preset.categories.length ? list : element("p", "preset-empty", "Категорий пока нет"));
+  }
+
+  function finishBenefitEdit(container, preset, index, message) {
+    drawBenefitCategories(container, preset);
+    const target = byId(`preset-benefit-${index}`);
+    if (target) {
+      target.scrollIntoView({ block: "nearest" });
+      dialogTrigger = target;
+    } else if (!dialogTrigger?.isConnected) {
+      dialogTrigger = page.querySelector('.preset-page-actions [data-appearance="primary-grayscale"] button');
+    }
+    dialog.close();
+    announce(message);
+  }
+
+  function editBenefitCategory(id, container, trigger, category) {
+    openDialog(category ? "Редактировать категорию" : "Новая категория", trigger);
+    const name = namedField("benefit-name", "Название категории", category?.name);
+    const glyph = select("benefit-icon", { "": "Выберите иконку", ...benefitCategoryNames }, category?.icon ?? "");
+    glyph.required = true;
+    const preview = element("div", "preset-category-preview");
+    const showIcon = () => preview.replaceChildren(benefitAvatar(glyph.value));
+    glyph.addEventListener("change", showIcon);
+    showIcon();
+    const fields = element("div", "preset-simple-fields");
+    const iconField = element("div", "preset-category-icon-field");
+    iconField.append(field("Иконка", glyph), preview);
+    fields.append(name.field, iconField);
+    dialogContent.append(fields);
+
+    setDialogActions(category ? "Сохранить" : "Добавить", async () => {
+      const title = readName(name.control);
+      if (!title) return;
+      const next = { name: title, icon: glyph.value };
+      let index;
+      let message;
+      const updated = await updatePreset(id, ({ categories }) => {
+        index = category ? categories.findIndex((entry) => entry.name === category.name && entry.icon === category.icon) : categories.length;
+        if (index === -1) message = "Категория уже изменилась в другой вкладке.";
+        else if (categories.some((entry, position) => position !== index && sameCategory(entry.name, title))) {
+          message = "Категория с таким названием уже есть.";
+        }
+        if (message) return false;
+        categories[index] = next;
+      });
+      if (message) {
+        dialogActions.querySelector(".preset-error").textContent = message;
+        return;
+      }
+      finishBenefitEdit(container, updated, index, category ? "Категория сохранена" : "Категория добавлена");
+    });
+    if (category) {
+      const remove = action("Удалить", { appearance: "flat-destructive",
+        run: () => deleteBenefitCategory(id, container, trigger, category) });
+      remove.className = "preset-dialog-extra";
+      dialogActions.querySelector(".preset-error").after(remove);
+    }
+    dialog.showModal();
+    name.control.focus();
+  }
+
+  function deleteBenefitCategory(id, container, trigger, category) {
+    openDialog("Удалить категорию?", trigger);
+    dialogContent.append(element("p", "", `«${category.name}» будет удалена из пресета.`));
+    setDialogActions("Удалить", async () => {
+      let index;
+      const updated = await updatePreset(id, ({ categories }) => {
+        index = categories.findIndex((entry) => entry.name === category.name && entry.icon === category.icon);
+        if (index === -1) return false;
+        categories.splice(index, 1);
+      });
+      if (index === -1) {
+        dialogActions.querySelector(".preset-error").textContent = "Категория уже изменилась в другой вкладке.";
+        return;
+      }
+      finishBenefitEdit(container, updated, Math.min(index, updated.categories.length - 1), "Категория удалена");
+    }, "primary-destructive");
+    dialogActions.querySelector('button[type="button"]').focus();
   }
 
   function importPreset(trigger) {
@@ -639,7 +821,8 @@
 
   function deletePreset(preset, trigger) {
     openDialog("Удалить пресет?", trigger);
-    dialogContent.append(element("p", "", `«${preset.name}» будет удалён вместе с партнёрами, офферами и изображениями.`));
+    const contents = preset.type === "benefits" ? "категориями" : "партнёрами, офферами и изображениями";
+    dialogContent.append(element("p", "", `«${preset.name}» будет удалён вместе с ${contents}.`));
     setDialogActions("Удалить", async () => {
       await accessPresets("readwrite", (store) => store.delete(preset.id));
       presets = presets.filter(({ id }) => id !== preset.id);
@@ -651,35 +834,39 @@
     dialogActions.querySelector('button[type="button"]').focus();
   }
 
-  function categoryField(categories, current) {
-    const name = namedField("category", "Категория оффера", categories.length ? "" : current);
-    name.control.required = false;
+  async function readOfferCategories() {
+    let source = await accessPresets("readonly", (store) => store.get(benefitPresetId));
+    if (!source) {
+      const rows = await accessPresets("readonly", (store) => store.getAll());
+      source = rows.find((preset) => preset.type === "benefits" && preset.name === presetTypes.benefits);
+    }
+    return source?.categories.map(({ name }) => name) ?? [];
+  }
+
+  function categoryField(categories, offer) {
+    const current = offer?.category ?? "";
+    const choices = categories ?? [];
+    const previous = current && !choices.includes(current) ? current : "";
+    const placeholder = previous ? "Оставить текущую категорию" : "Выберите категорию";
+    const control = select("category-choice", { "": placeholder }, "");
+    for (const name of choices) control.add(new Option(name, name));
+    control.value = previous ? "" : current;
+    control.required = !offer || (Boolean(current) && !previous);
+    control.options[0].disabled = control.required;
+
     const root = element("div", "preset-category");
-    if (!categories.length) {
-      root.append(name.field);
-      return { root, read: () => name.control.value.trim() };
+    root.append(field("Категория оффера", control));
+    const hint = [];
+    if (previous) hint.push(`Текущая категория «${previous}».`);
+    if (!categories) hint.push("Не удалось загрузить категории. Откройте оффер заново.");
+    else if (!choices.length) hint.push(`В пресете «${presetTypes.benefits}» пока нет категорий.`);
+    if (hint.length) {
+      const message = element("p", "preset-category-hint", hint.join(" "));
+      message.id = "offer-category-hint";
+      control.setAttribute("aria-describedby", message.id);
+      root.append(message);
     }
-    name.field.firstElementChild.textContent = "Название категории";
-    const choices = { "": "Выберите категорию" };
-    categories.forEach((value, index) => { choices[`existing-${index}`] = value; });
-    choices.new = "Новая категория…";
-    const index = categories.indexOf(current);
-    const control = select("category-choice", choices, index === -1 ? "" : `existing-${index}`);
-    function sync(focus = false) {
-      name.field.hidden = control.value !== "new";
-      name.control.required = !name.field.hidden;
-      if (focus && !name.field.hidden) name.control.focus();
-    }
-    control.addEventListener("change", () => sync(true));
-    root.append(field("Категория оффера", control), name.field);
-    sync();
-    return {
-      root,
-      read() {
-        if (control.value === "new") return readName(name.control) || null;
-        return control.value ? choices[control.value] : "";
-      },
-    };
+    return { root, read: () => control.value || previous };
   }
 
   function group(title) {
@@ -727,7 +914,7 @@
     const minimum = input("minimum", "number", offer?.minimum ?? "");
     for (const control of [cashback, minimum]) Object.assign(control, { min: "0", step: "any", inputMode: "decimal" });
     const cashbackMode = select("cashbackMode", { exact: "N%", upTo: "До N%" }, offer?.cashbackMode ?? "exact");
-    const category = categoryField(categories, offer?.category ?? "");
+    const category = categoryField(categories, offer);
     termGrid.append(field("Дата начала", starts), field("Дата окончания", ends), field("Формат кэшбэка", cashbackMode),
       field("Размер кэшбэка, %", cashback), field("Минимальная сумма покупки", minimum), category.root);
     terms.append(termGrid);
@@ -755,14 +942,16 @@
     return left.localeCompare(right, "ru", { sensitivity: "accent" }) === 0;
   }
 
-  function openOffer(id, key, offerList, trigger, offerId) {
+  async function openOffer(id, key, offerList, trigger, offerId) {
+    const categories = await readOfferCategories().catch(() => null);
+    if (!trigger.isConnected || workspace.hidden || dialog.open) return;
     const preset = presets.find((entry) => entry.id === id);
     const partner = preset.partners.find((entry) => entry.id === key);
     const offer = partner.offers.find((entry) => entry.id === offerId);
     const title = offer ? "Редактировать оффер" : "Новый оффер";
     openDialog(title, trigger);
     dialog.classList.add("preset-offer-dialog");
-    const details = buildOfferFields(offer, preset.categories);
+    const details = buildOfferFields(offer, categories);
     const typeStep = group("Тип оффера");
     typeStep.classList.add("preset-type-step");
     if (!offer) {
@@ -781,11 +970,7 @@
       await details.wait();
       if (!dialogForm.reportValidity()) return;
       const values = details.read();
-      if (values.category === null) return;
       const updated = await updatePreset(id, (entry) => {
-        const existing = entry.categories.find((category) => sameCategory(category, values.category));
-        if (existing) values.category = existing;
-        else if (values.category) entry.categories.push(values.category);
         const { offers } = entry.partners.find((item) => item.id === key);
         const index = offers.findIndex((item) => item.id === values.id);
         if (index === -1) offers.push(values);
@@ -843,9 +1028,9 @@
       if (indicatorAt !== undefined) await new Promise((resolve) => setTimeout(resolve, Math.max(0, 500 - (performance.now() - indicatorAt))));
       presets = rows.sort((a, b) => a.createdAt - b.createdAt);
       showList();
-    } catch {
+    } catch (cause) {
       const error = errorMessage();
-      error.textContent = "Не удалось открыть хранилище пресетов.";
+      error.textContent = cause?.message === blockedMessage ? blockedMessage : "Не удалось открыть хранилище пресетов.";
       body.replaceChildren(error, action("Повторить", { run: loadPresets }));
     } finally {
       clearTimeout(timer);
@@ -878,6 +1063,7 @@
   dialogClose.addEventListener("click", () => dialog.close());
   dialog.addEventListener("cancel", (event) => { if (busy) event.preventDefault(); });
   dialog.addEventListener("close", () => {
+    if (dialog.open) return;
     releaseFiles(dialogFiles);
     dialogContent.replaceChildren();
     dialogBack.onclick = null;
