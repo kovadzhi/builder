@@ -1,0 +1,12 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tui-ic-service / back-android">
+<mask id="mask0_11_27404" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="4" y="4" width="16" height="16">
+<g id="Mask">
+<path id="Mask_2" d="M19.7 12C19.7 11.4477 19.2523 11 18.7 11H7.50004L12.4 6.10001C12.7866 5.71341 12.7866 5.08661 12.4 4.70001V4.70001C12.0134 4.31341 11.3866 4.31341 11 4.70001L4.40715 11.2929C4.01663 11.6834 4.01663 12.3166 4.40715 12.7071L11 19.3C11.3866 19.6866 12.0134 19.6866 12.4 19.3V19.3C12.7866 18.9134 12.7866 18.2866 12.4 17.9L7.50004 13H18.7C19.2523 13 19.7 12.5523 19.7 12V12Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</g>
+</mask>
+<g mask="url(#mask0_11_27404)">
+<rect id="Color" width="24" height="24" fill="black"/>
+</g>
+</g>
+</svg>

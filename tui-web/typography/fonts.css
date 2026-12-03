@@ -1,0 +1,84 @@
+@font-face {
+  font-family: "TUI SF Pro";
+  src: local("SFPro-Regular"), local("SF Pro Regular"), local("SFPro");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TUI SF Pro Text";
+  src: local("SFProText-Regular"), local("SF Pro Text Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TUI SF Pro Text";
+  src: local("SFProText-Medium"), local("SF Pro Text Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TUI SF Pro Text";
+  src: local("SFProText-Semibold"), local("SF Pro Text Semibold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TUI SF Pro Text";
+  src: local("SFProText-Bold"), local("SF Pro Text Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TUI SF Pro Display";
+  src: local("SFProDisplay-Bold"), local("SF Pro Display Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TUI SF Pro Rounded";
+  src: local("SFProRounded-Medium"), local("SF Pro Rounded Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TUI SF Pro Rounded";
+  src: local("SFProRounded-Bold"), local("SF Pro Rounded Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  --tui-ios-font: "TUI SF Pro", "SF Pro", -apple-system, system-ui;
+  --tui-ios-font-text: "TUI SF Pro Text", "SF Pro Text", var(--tui-ios-font);
+  --tui-ios-font-display: "TUI SF Pro Display", "SF Pro Display", var(--tui-ios-font);
+  --tui-ios-font-rounded: "TUI SF Pro Rounded", "SF Pro Rounded", ui-rounded, var(--tui-ios-font);
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("./fonts/Roboto-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 75% 100%;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Runde";
+  src: url("./fonts/OpenRunde-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}

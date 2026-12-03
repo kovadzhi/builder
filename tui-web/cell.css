@@ -1,0 +1,192 @@
+:root,
+[data-tui-platform="ios"] {
+  --tui-cell-font-family: var(--tui-ios-font-text);
+  --tui-cell-title-line-height: 1.25rem;
+  --tui-cell-title-tracking: -.025625rem;
+  --tui-cell-pressed-background: var(--tui-background-neutral-1);
+  --tui-cell-pressed-with-ripple: var(--tui-background-neutral-1);
+}
+
+[data-tui-platform="android"] {
+  --tui-cell-font-family: "Roboto";
+  --tui-cell-title-line-height: 1.1875rem;
+  --tui-cell-title-tracking: var(--tui-type-body-l-letter-spacing);
+  --tui-cell-pressed-background: var(--tui-service-android-ripple);
+  --tui-cell-pressed-with-ripple: transparent;
+}
+
+tui-cell {
+  display: block;
+  min-inline-size: 0;
+  --tui-cell-min-height: 56px;
+  --tui-cell-padding-block: 8px;
+  --tui-cell-context-padding: 16px;
+  --tui-cell-slot-size: 40px;
+  --tui-cell-slot-gap: 16px;
+  --tui-cell-value-gap: 8px;
+}
+
+tui-cell[data-density="compact"] {
+  --tui-cell-min-height: 48px;
+  --tui-cell-padding-block: 4px;
+}
+
+tui-cell[data-density="spacious"] {
+  --tui-cell-min-height: 80px;
+  --tui-cell-padding-block: 20px;
+}
+
+tui-cell[data-context="in-card"] { --tui-cell-context-padding: 20px; }
+
+.tui-cell__row {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--tui-cell-min-height);
+  gap: var(--tui-cell-slot-gap);
+  margin: 0;
+  padding-block: var(--tui-cell-padding-block);
+  padding-inline: var(--tui-cell-padding-start, var(--tui-cell-context-padding))
+    var(--tui-cell-padding-end, var(--tui-cell-context-padding));
+  border: 0;
+  border-radius: var(--tui-cell-radius, 0px);
+  color: var(--tui-text-primary);
+  background: transparent;
+  text-align: start;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tui-cell__row:is(button:enabled, a[href], label:has(tui-selection > input:enabled)) { cursor: pointer; }
+
+.tui-cell__row:is(button:enabled, a[href], label:has(tui-selection > input:enabled)):active {
+  background-color: var(--tui-cell-pressed-background);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tui-cell__row:has(> .tui-android-ripple):active {
+    --tui-cell-pressed-background: var(--tui-cell-pressed-with-ripple);
+  }
+}
+
+.tui-cell__row:focus-visible {
+  outline: 2px solid var(--tui-border-focus);
+  outline-offset: -2px;
+}
+
+.tui-cell__leading,
+.tui-cell__accessory {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-block-size: var(--tui-cell-slot-size);
+}
+
+.tui-cell__accessory {
+  max-inline-size: 70%;
+  gap: var(--tui-cell-slot-gap);
+  color: var(--tui-text-secondary);
+}
+
+.tui-cell__accessory svg { flex: none; }
+.tui-cell__accessory .tui-cell__accessory-text + svg { margin-inline-start: -8px; }
+.tui-cell__disclosure { color: var(--tui-text-tertiary); }
+
+.tui-cell__content {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--tui-cell-slot-size);
+  align-content: center;
+  gap: 4px;
+}
+
+.tui-cell__line {
+  display: grid;
+  min-inline-size: 0;
+  align-items: baseline;
+  gap: var(--tui-cell-value-gap);
+}
+
+.tui-cell__line:has(> .tui-cell__value) {
+  grid-template-columns: minmax(30%, 1fr) fit-content(calc(70% - var(--tui-cell-value-gap)));
+}
+
+.tui-cell__line:has(> .tui-cell__value)[data-priority="start"] {
+  grid-template-columns: fit-content(calc(70% - var(--tui-cell-value-gap))) minmax(30%, 1fr);
+}
+
+.tui-cell__value { text-align: end; }
+
+tui-cell[data-stack-values] .tui-cell__line:has(> .tui-cell__value) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+tui-cell[data-stack-values] .tui-cell__value { text-align: start; }
+
+.tui-cell__title,
+.tui-cell__accessory-text {
+  font: var(--tui-type-body-l-font);
+  line-height: var(--tui-cell-title-line-height);
+  letter-spacing: var(--tui-cell-title-tracking);
+}
+
+.tui-cell__caption,
+.tui-cell__description {
+  margin: 0;
+  color: var(--tui-text-secondary);
+  font: var(--tui-type-ui-s-font);
+  letter-spacing: var(--tui-type-ui-s-letter-spacing);
+}
+
+tui-cell[data-variant="account"] .tui-cell__title {
+  font: var(--tui-type-heading-mobile-s-bold-font);
+  letter-spacing: var(--tui-type-heading-mobile-s-bold-letter-spacing);
+}
+
+tui-cell[data-variant="account"] .tui-cell__description {
+  font: var(--tui-type-ui-m-font);
+  letter-spacing: var(--tui-type-body-m-letter-spacing);
+}
+
+:is(.tui-cell__title, .tui-cell__accessory-text, .tui-cell__caption, .tui-cell__description),
+tui-cell[data-variant="account"] :is(.tui-cell__title, .tui-cell__description) {
+  font-family: var(--tui-cell-font-family);
+}
+
+.tui-cell__text {
+  display: block;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tui-cell__text[data-wrap] {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.tui-cell__text[data-overflow]:not([data-wrap]) {
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5em), transparent);
+}
+
+.tui-cell__text[data-overflow]:not([data-wrap]):dir(rtl) {
+  mask-image: linear-gradient(to left, #000 calc(100% - 1.5em), transparent);
+}
+
+.tui-cell__affix {
+  display: flex;
+  min-inline-size: 0;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.tui-cell__affix > :not(.tui-cell__text) { flex: none; }
+
+tui-cell[data-disabled] :is(.tui-cell__content, .tui-cell__leading, .tui-cell__accessory-text, .tui-cell__disclosure),
+button.tui-cell__row:disabled {
+  opacity: .5;
+}

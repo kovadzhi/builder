@@ -1,0 +1,242 @@
+:root,
+[data-tui-platform="ios"] {
+  --tui-avatar-text-family: var(--tui-ios-font-text);
+  --tui-avatar-display-family: var(--tui-ios-font-display);
+  --tui-avatar-initials-platform-weight: 500;
+  --tui-avatar-small-label: var(--tui-type-ui-m-bold-font);
+  --tui-avatar-small-label-size: 15px;
+  --tui-avatar-small-label-line: 18px;
+  --tui-avatar-small-label-tracking: -.24px;
+  --tui-avatar-medium-label: var(--tui-type-heading-mobile-s-font);
+  --tui-avatar-medium-label-size: 17px;
+  --tui-avatar-medium-label-line: 20px;
+  --tui-avatar-medium-label-tracking: -.41px;
+  --tui-avatar-large-label: var(--tui-type-heading-mobile-l-font);
+  --tui-avatar-large-label-size: 30px;
+  --tui-avatar-large-label-line: 36px;
+  --tui-avatar-large-label-tracking: .36px;
+  --tui-avatar-xx-small-label: 700 11px / 13px var(--tui-ios-font-text);
+  --tui-avatar-xx-small-tracking: -.1px;
+  --tui-avatar-initials-family: var(--tui-ios-font-rounded);
+}
+
+[data-tui-platform="android"] {
+  --tui-avatar-text-family: "Roboto";
+  --tui-avatar-display-family: "Roboto";
+  --tui-avatar-initials-platform-weight: 700;
+  --tui-avatar-small-label: var(--tui-type-ui-m-bold-font);
+  --tui-avatar-small-label-size: 14px;
+  --tui-avatar-small-label-line: 16px;
+  --tui-avatar-small-label-tracking: 0px;
+  --tui-avatar-medium-label: var(--tui-type-heading-mobile-m-font);
+  --tui-avatar-medium-label-size: 20px;
+  --tui-avatar-medium-label-line: 23px;
+  --tui-avatar-medium-label-tracking: 0px;
+  --tui-avatar-large-label: var(--tui-type-heading-mobile-l-font);
+  --tui-avatar-large-label-size: 28px;
+  --tui-avatar-large-label-line: 33px;
+  --tui-avatar-large-label-tracking: 0px;
+  --tui-avatar-xx-small-label: 700 11px / 13px "Roboto";
+  --tui-avatar-xx-small-tracking: 0px;
+  --tui-avatar-initials-family: "Roboto";
+}
+
+tui-avatar {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--tui-avatar-size, var(--tui-avatar-preset-size));
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  vertical-align: middle;
+  --tui-avatar-preset-size: 40px;
+  --tui-avatar-preset-icon-size: 24px;
+  --tui-avatar-square-radius: 12px;
+  --tui-avatar-text-padding: 4px;
+  --tui-avatar-label-family: var(--tui-avatar-text-family);
+  --tui-avatar-label-font: var(--tui-avatar-small-label);
+  --tui-avatar-label-size: var(--tui-avatar-small-label-size);
+  --tui-avatar-label-line: var(--tui-avatar-small-label-line);
+  --tui-avatar-label-tracking: var(--tui-avatar-small-label-tracking);
+  --tui-avatar-initials-size: 16px;
+  --tui-avatar-initials-line: 18px;
+  --tui-avatar-preset-background: var(--tui-background-accent-2);
+  --tui-avatar-preset-ink: var(--tui-text-primary-on-dark);
+  --tui-avatar-preset-stroke: transparent;
+}
+
+tui-avatar[data-size="xx-small"] {
+  --tui-avatar-preset-size: 24px;
+  --tui-avatar-preset-icon-size: 14px;
+  --tui-avatar-square-radius: 8px;
+  --tui-avatar-label-font: var(--tui-avatar-xx-small-label);
+  --tui-avatar-label-size: 11px;
+  --tui-avatar-label-line: 13px;
+  --tui-avatar-label-tracking: var(--tui-avatar-xx-small-tracking);
+  --tui-avatar-initials-size: 11px;
+  --tui-avatar-initials-line: 10.8px;
+  --tui-avatar-initials-tracking: var(--tui-avatar-xx-small-tracking);
+  --tui-avatar-initials-weight: 700;
+}
+
+tui-avatar[data-size="medium"] {
+  --tui-avatar-preset-size: 56px;
+  --tui-avatar-preset-icon-size: 34px;
+  --tui-avatar-text-padding: 8px;
+  --tui-avatar-label-font: var(--tui-avatar-medium-label);
+  --tui-avatar-label-size: var(--tui-avatar-medium-label-size);
+  --tui-avatar-label-line: var(--tui-avatar-medium-label-line);
+  --tui-avatar-label-tracking: var(--tui-avatar-medium-label-tracking);
+  --tui-avatar-initials-size: 24px;
+  --tui-avatar-initials-line: 25.2px;
+}
+
+tui-avatar[data-size="large"] {
+  --tui-avatar-preset-size: 80px;
+  --tui-avatar-preset-icon-size: 48px;
+  --tui-avatar-text-padding: 8px;
+  --tui-avatar-label-family: var(--tui-avatar-display-family);
+  --tui-avatar-label-font: var(--tui-avatar-large-label);
+  --tui-avatar-label-size: var(--tui-avatar-large-label-size);
+  --tui-avatar-label-line: var(--tui-avatar-large-label-line);
+  --tui-avatar-label-tracking: var(--tui-avatar-large-label-tracking);
+  --tui-avatar-initials-size: 36px;
+  --tui-avatar-initials-line: 36px;
+}
+
+tui-avatar[data-shape="square"] { border-radius: var(--tui-avatar-square-radius); }
+
+tui-avatar[data-content="text"] {
+  --tui-avatar-preset-background: var(--tui-background-neutral-1);
+  --tui-avatar-preset-ink: var(--tui-text-secondary);
+}
+
+tui-avatar:is([data-content="initials"], [data-content="image"], [data-appearance="mono"]) {
+  --tui-avatar-preset-background: var(--tui-background-neutral-4);
+  --tui-avatar-preset-ink: var(--tui-text-primary-on-dark);
+}
+
+tui-avatar[data-appearance="accent"] {
+  --tui-avatar-preset-background: var(--tui-background-accent-2);
+  --tui-avatar-preset-ink: var(--tui-text-primary-on-dark);
+}
+
+tui-avatar[data-appearance="neutral"] {
+  /* The mobile examples use this unbound 6% paint on the neutral surface. */
+  --tui-avatar-preset-background: rgb(36 74 127 / 6%);
+  --tui-avatar-preset-ink: var(--tui-text-secondary);
+}
+
+tui-avatar[data-appearance="positive"] {
+  --tui-avatar-preset-background: var(--tui-status-positive-pale);
+  --tui-avatar-preset-ink: var(--tui-status-positive);
+}
+
+tui-avatar[data-appearance="negative"] {
+  --tui-avatar-preset-background: var(--tui-status-negative-pale);
+  --tui-avatar-preset-ink: var(--tui-status-negative);
+}
+
+tui-avatar[data-appearance="info"] {
+  --tui-avatar-preset-background: var(--tui-status-info-pale);
+  --tui-avatar-preset-ink: var(--tui-status-info);
+}
+
+tui-avatar[data-appearance="warning"] {
+  --tui-avatar-preset-background: var(--tui-status-warning-pale);
+  --tui-avatar-preset-ink: var(--tui-background-accent-1-pressed);
+}
+
+tui-avatar[data-border="on-light"] { --tui-avatar-preset-stroke: var(--tui-border-on-light); }
+tui-avatar[data-border="on-dark"] { --tui-avatar-preset-stroke: var(--tui-border-on-dark); }
+tui-avatar[data-border="darkmode-only"] { --tui-avatar-preset-stroke: var(--tui-border-darkmode-only); }
+
+.tui-avatar__surface {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: inherit;
+  color: var(--tui-avatar-ink, var(--tui-avatar-preset-ink));
+  background: var(--tui-avatar-background, var(--tui-avatar-preset-background));
+}
+
+tui-avatar[data-border] .tui-avatar__surface::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--tui-avatar-preset-stroke);
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+}
+
+.tui-avatar__icon {
+  display: block;
+  inline-size: min(var(--tui-avatar-icon-size, var(--tui-avatar-preset-icon-size)), 100%);
+  block-size: auto;
+  aspect-ratio: 1;
+  color: var(--tui-avatar-icon-ink, currentColor);
+}
+
+.tui-avatar__label {
+  max-inline-size: max(0px, calc(100% - var(--tui-avatar-text-padding) * 2));
+  overflow: hidden;
+  font: var(--tui-avatar-label-font);
+  font-family: var(--tui-avatar-label-family);
+  font-size: var(--tui-avatar-label-size);
+  line-height: var(--tui-avatar-label-line);
+  letter-spacing: var(--tui-avatar-label-tracking);
+  white-space: nowrap;
+}
+
+.tui-avatar__label[data-overflow] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5em), transparent);
+}
+
+.tui-avatar__label[data-overflow]:dir(rtl) {
+  mask-image: linear-gradient(to left, #000 calc(100% - 1.5em), transparent);
+}
+
+.tui-avatar__initials {
+  max-inline-size: 100%;
+  overflow: hidden;
+  font-family: var(--tui-avatar-initials-family);
+  font-size: var(--tui-avatar-initials-size);
+  font-weight: var(--tui-avatar-initials-weight, var(--tui-avatar-initials-platform-weight));
+  line-height: var(--tui-avatar-initials-line);
+  letter-spacing: var(--tui-avatar-initials-tracking, 0px);
+  white-space: nowrap;
+}
+
+.tui-avatar__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+tui-avatar[data-image-ready] .tui-avatar__image { visibility: visible; }
+tui-avatar[data-image-ready] .tui-avatar__initials { visibility: hidden; }
+
+.tui-avatar__badge {
+  position: absolute;
+  inset-block-start: var(--tui-avatar-badge-block-offset, 0px);
+  inset-inline-end: var(--tui-avatar-badge-inline-offset, 0px);
+}
+
+.tui-avatar__badge[data-position="bottom"] {
+  inset-block-start: auto;
+  inset-block-end: var(--tui-avatar-badge-block-offset, 0px);
+}
+
+tui-avatar[data-skeleton] .tui-avatar__surface { background: var(--tui-service-skeleton); }
+tui-avatar[data-skeleton] .tui-avatar__surface > *,
+tui-avatar[data-skeleton] .tui-avatar__surface::after,
+tui-avatar[data-skeleton] .tui-avatar__badge {
+  visibility: hidden;
+}

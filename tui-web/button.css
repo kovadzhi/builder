@@ -1,0 +1,524 @@
+:root,
+[data-tui-platform="ios"] {
+  --tui-button-family: var(--tui-ios-font-text);
+  --tui-button-track-l: -.025625rem;
+  --tui-button-track-m: -.015rem;
+  --tui-button-ripple-opacity: 0%;
+  --tui-button-press-amount: 100%;
+  --tui-button-link-font: var(--tui-type-ui-l-font);
+  --tui-button-cell-height: 56px;
+  --tui-button-subscription-large-height: 56px;
+  --tui-button-press-scale: .95;
+}
+
+[data-tui-platform="android"] {
+  --tui-button-family: "Roboto";
+  --tui-button-track-l: 0;
+  --tui-button-track-m: 0;
+  --tui-button-ripple-opacity: 100%;
+  --tui-button-press-amount: 0%;
+  --tui-button-link-font: var(--tui-type-ui-m-bold-font);
+  --tui-button-cell-height: 55px;
+  --tui-button-subscription-large-height: 55px;
+  --tui-button-press-scale: 1;
+}
+
+tui-button {
+  --tui-button-height: 56px;
+  --tui-button-radius: 16px;
+  --tui-button-pad: 16px;
+  --tui-button-pad-block: var(--tui-button-pad);
+  --tui-button-label-pad: 8px;
+  --tui-button-label-min: 24px;
+  --tui-button-gap: 0px;
+  --tui-button-icon-size: 24px;
+  --tui-button-icon-size-scaled: 1.5rem;
+  --tui-button-loader-size: 24px;
+  --tui-button-font: var(--tui-type-ui-l-font);
+  --tui-button-tracking: var(--tui-button-track-l);
+  --tui-button-fill: var(--tui-background-accent-1);
+  --tui-button-active-fill: var(--tui-background-accent-1-pressed);
+  --tui-button-ink: var(--tui-text-primary-on-accent-1);
+  --tui-button-active-ink: var(--tui-button-ink);
+  --tui-button-disabled-fill: var(--tui-background-neutral-1);
+  --tui-button-disabled-ink: var(--tui-text-tertiary);
+  --tui-android-ripple-color: var(--tui-service-android-ripple-on-tinkoff);
+  display: inline-grid;
+  vertical-align: middle;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+tui-button[data-width="fill"]:where(:not([hidden])) { display: grid; inline-size: 100%; }
+tui-button[hidden] { display: none; }
+
+tui-button[data-size="medium"] {
+  --tui-button-height: 44px;
+  --tui-button-radius: 12px;
+  --tui-button-pad: 10px;
+  --tui-button-font: var(--tui-type-ui-m-font);
+  --tui-button-tracking: var(--tui-button-track-m);
+}
+
+tui-button[data-size="small"] {
+  --tui-button-height: 30px;
+  --tui-button-radius: 100px;
+  --tui-button-pad: 7px;
+  --tui-button-pad-block: 3px;
+  --tui-button-label-pad: 4px;
+  --tui-button-icon-size: 16px;
+  --tui-button-icon-size-scaled: 1rem;
+  --tui-button-loader-size: 16px;
+  --tui-button-font: var(--tui-type-ui-s-bold-font);
+  --tui-button-tracking: var(--tui-type-ui-s-bold-letter-spacing);
+}
+
+tui-button[data-appearance="accent"] {
+  --tui-button-fill: var(--tui-background-accent-2);
+  --tui-button-active-fill: var(--tui-background-accent-2-pressed);
+  --tui-button-ink: var(--tui-text-primary-on-dark);
+  --tui-android-ripple-color: var(--tui-service-android-ripple-on-dark);
+}
+
+tui-button[data-appearance^="secondary"] {
+  --tui-button-fill: var(--tui-background-neutral-1);
+  --tui-button-active-fill: var(--tui-background-neutral-1-pressed);
+  --tui-button-ink: var(--tui-text-action);
+  --tui-android-ripple-color: var(--tui-service-android-ripple);
+}
+
+tui-button[data-appearance^="flat"],
+tui-button[data-variant="link"] {
+  --tui-button-fill: transparent;
+  --tui-button-active-fill: var(--tui-background-neutral-1-pressed);
+  --tui-button-disabled-fill: transparent;
+  --tui-button-ink: var(--tui-text-action);
+  --tui-android-ripple-color: var(--tui-service-android-ripple);
+}
+
+tui-button:is([data-appearance="secondary-destructive"], [data-appearance="flat-destructive"]) {
+  --tui-button-ink: var(--tui-text-negative);
+}
+
+tui-button:is([data-appearance="secondary-grayscale"], [data-appearance="flat-grayscale"]) {
+  --tui-button-ink: var(--tui-text-primary);
+}
+
+tui-button[data-appearance="primary-destructive"] {
+  --tui-button-fill: var(--tui-status-negative);
+  --tui-button-active-fill: var(--tui-status-negative-pressed);
+  --tui-button-ink: var(--tui-text-primary-on-dark);
+  --tui-android-ripple-color: var(--tui-service-android-ripple-on-dark);
+}
+
+tui-button[data-appearance="primary-grayscale"] {
+  --tui-button-fill: var(--tui-background-accent-opposite);
+  --tui-button-active-fill: var(--tui-background-accent-opposite-pressed);
+  --tui-button-ink: var(--tui-text-primary-on-opposite);
+  --tui-android-ripple-color: var(--tui-service-android-ripple-on-opposite);
+}
+
+tui-button[data-appearance="floating"] {
+  --tui-button-fill: var(--tui-background-elevation-1);
+  --tui-button-active-fill: var(--tui-background-neutral-1-opaque);
+  --tui-button-disabled-fill: var(--tui-background-elevation-1);
+  --tui-button-ink: var(--tui-text-primary);
+  --tui-android-ripple-color: var(--tui-service-android-ripple);
+}
+
+tui-button[data-appearance="floating"] > .tui-button__control { box-shadow: var(--tui-shadow-small); }
+
+tui-button[data-appearance^="glass"] > .tui-button__control { backdrop-filter: blur(32px); }
+tui-button[data-appearance="glass"] {
+  --tui-button-fill: var(--tui-background-overlay-glass);
+  --tui-button-disabled-fill: var(--tui-button-fill);
+  --tui-button-active-fill: var(--tui-background-overlay-glass-pressed);
+  --tui-button-ink: var(--tui-text-primary-on-dark);
+  --tui-button-disabled-ink: var(--tui-text-tertiary-on-dark);
+  --tui-android-ripple-color: var(--tui-service-android-ripple-on-dark);
+}
+
+tui-button[data-appearance$="-on-light"] {
+  --tui-button-surface-accent: var(--tui-background-accent-on-light);
+  --tui-button-surface-accent-pressed: var(--tui-background-accent-on-light-pressed);
+  --tui-button-surface-neutral: var(--tui-background-neutral-1-on-light);
+  --tui-button-surface-neutral-pressed: var(--tui-background-neutral-1-on-light-pressed);
+  --tui-button-surface-ink: var(--tui-text-primary-on-light);
+  --tui-button-surface-invert: var(--tui-text-primary-on-dark);
+  --tui-button-surface-ripple: var(--tui-service-android-ripple-on-light);
+  --tui-button-surface-invert-ripple: var(--tui-service-android-ripple-on-dark);
+  --tui-button-disabled-ink: var(--tui-text-tertiary-on-light);
+  --tui-button-surface-glass: var(--tui-background-overlay-glass-on-light);
+  --tui-button-surface-glass-pressed: var(--tui-background-overlay-glass-on-light-pressed);
+}
+
+tui-button[data-appearance$="-on-dark"] {
+  --tui-button-surface-accent: var(--tui-background-accent-on-dark);
+  --tui-button-surface-accent-pressed: var(--tui-background-accent-on-dark-pressed);
+  --tui-button-surface-neutral: var(--tui-background-neutral-1-on-dark);
+  --tui-button-surface-neutral-pressed: var(--tui-background-neutral-1-on-dark-pressed);
+  --tui-button-surface-ink: var(--tui-text-primary-on-dark);
+  --tui-button-surface-invert: var(--tui-text-primary-on-light);
+  --tui-button-surface-ripple: var(--tui-service-android-ripple-on-dark);
+  --tui-button-surface-invert-ripple: var(--tui-service-android-ripple-on-light);
+  --tui-button-disabled-ink: var(--tui-text-tertiary-on-dark);
+  --tui-button-surface-glass: var(--tui-background-overlay-glass-on-dark);
+  --tui-button-surface-glass-pressed: var(--tui-background-overlay-glass-on-dark-pressed);
+}
+
+tui-button[data-appearance^="primary-grayscale-on-"] {
+  --tui-button-fill: var(--tui-button-surface-accent);
+  --tui-button-active-fill: var(--tui-button-surface-accent-pressed);
+  --tui-button-disabled-fill: var(--tui-button-surface-neutral);
+  --tui-button-ink: var(--tui-button-surface-invert);
+  --tui-android-ripple-color: var(--tui-button-surface-invert-ripple);
+}
+
+tui-button[data-appearance^="secondary-grayscale-on-"],
+tui-button[data-appearance^="flat-grayscale-on-"] {
+  --tui-button-active-fill: var(--tui-button-surface-neutral-pressed);
+  --tui-button-ink: var(--tui-button-surface-ink);
+  --tui-android-ripple-color: var(--tui-button-surface-ripple);
+}
+
+tui-button[data-appearance^="secondary-grayscale-on-"] {
+  --tui-button-fill: var(--tui-button-surface-neutral);
+  --tui-button-disabled-fill: var(--tui-button-surface-neutral);
+}
+
+tui-button[data-appearance^="glass-on-"] {
+  --tui-button-fill: var(--tui-button-surface-glass);
+  --tui-button-active-fill: var(--tui-button-surface-glass-pressed);
+  --tui-button-disabled-fill: var(--tui-button-fill);
+  --tui-button-ink: var(--tui-text-primary-on-dark);
+  --tui-button-disabled-ink: var(--tui-text-tertiary-on-dark);
+  --tui-android-ripple-color: var(--tui-service-android-ripple-on-dark);
+}
+
+tui-button[data-variant="link"] {
+  --tui-button-height: 0px;
+  --tui-button-label-min: 0px;
+  --tui-button-radius: 0px;
+  --tui-button-pad: 0px;
+  --tui-button-label-pad: 0px;
+  --tui-button-gap: 4px;
+  --tui-button-font: var(--tui-button-link-font);
+  --tui-button-active-fill: transparent;
+  --tui-button-active-ink: var(--tui-text-action-pressed);
+}
+
+tui-button[data-variant="vertical"] {
+  --tui-button-height: 70px;
+  --tui-button-radius: 12px;
+  --tui-button-pad: 12px;
+  --tui-button-label-pad: 0px;
+  --tui-button-label-min: 0px;
+  --tui-button-gap: 8px;
+  --tui-button-font: var(--tui-type-ui-xs-font);
+  --tui-button-tracking: var(--tui-type-ui-xs-letter-spacing);
+  --tui-button-fill: var(--tui-component-button-vertical);
+  --tui-button-active-fill: var(--tui-component-button-vertical-pressed);
+  --tui-button-ink: var(--tui-text-action);
+  --tui-android-ripple-color: var(--tui-service-android-ripple);
+}
+
+tui-button[data-variant="vertical"] .tui-button__content { flex-direction: column; }
+
+tui-button[data-variant="close"] {
+  --tui-button-height: 30px;
+  --tui-button-radius: 100px;
+  --tui-button-pad: 7px;
+  --tui-button-icon-size: 16px;
+  --tui-button-icon-size-scaled: 1rem;
+  --tui-button-fill: var(--tui-background-neutral-1-opaque);
+  --tui-button-active-fill: var(--tui-background-neutral-1-pressed);
+  --tui-button-ink: var(--tui-text-secondary);
+  --tui-android-ripple-color: var(--tui-service-android-ripple);
+}
+
+tui-button[data-variant="close"][data-size="x-small"] {
+  --tui-button-height: 24px;
+  --tui-button-pad: 4px;
+}
+
+tui-button[data-shape="round"] { --tui-button-radius: 100px; }
+
+.tui-button__control {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: var(--tui-button-height);
+  padding: var(--tui-button-pad-block) var(--tui-button-pad);
+  margin: 0;
+  border: 0;
+  border-radius: var(--tui-button-radius);
+  background-color: var(--tui-button-fill);
+  color: var(--tui-button-ink);
+  font: var(--tui-button-font);
+  font-family: var(--tui-button-family);
+  font-synthesis: none;
+  letter-spacing: var(--tui-button-tracking);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tui-button__control:focus-visible {
+  outline: 2px solid var(--tui-border-focus);
+  outline-offset: 2px;
+}
+
+.tui-button__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tui-button-gap);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.tui-button__label {
+  min-inline-size: 0;
+  min-block-size: var(--tui-button-label-min);
+  align-content: center;
+  padding-inline: var(--tui-button-label-pad);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tui-button__label[data-button-overflow] {
+  mask: linear-gradient(to right, #000 calc(100% - 1.5em), transparent);
+}
+
+.tui-button__label[data-button-overflow]:dir(rtl) {
+  mask: linear-gradient(to left, #000 calc(100% - 1.5em), transparent);
+}
+
+tui-button[data-content="two-labels"] .tui-button__content { gap: 8px; }
+tui-button[data-content="two-labels"] .tui-button__label { padding-inline: 0; }
+tui-button[data-content="two-labels"] .tui-button__label + .tui-button__label { flex-shrink: 0; max-inline-size: 70%; }
+
+tui-button[data-icon-scale="large"] .tui-button__icon {
+  inline-size: var(--tui-button-icon-size-scaled);
+  block-size: var(--tui-button-icon-size-scaled);
+}
+
+.tui-button__icon {
+  display: block;
+  flex: none;
+  inline-size: var(--tui-button-icon-size);
+  block-size: var(--tui-button-icon-size);
+  color: var(--tui-button-icon-ink, currentColor);
+}
+
+tui-button[data-content="icon"] .tui-button__control { min-inline-size: var(--tui-button-height); }
+
+.tui-button__control:not(:disabled, [aria-disabled="true"]):active,
+tui-button[data-state="pressed"] > .tui-button__control {
+  background-color: color-mix(in srgb, var(--tui-button-fill), var(--tui-button-active-fill) var(--tui-button-press-amount));
+  color: color-mix(in srgb, var(--tui-button-ink), var(--tui-button-active-ink) var(--tui-button-press-amount));
+}
+
+.tui-button__control:not(:disabled, [aria-disabled="true"]):active:not(:has(> .tui-android-ripple)),
+tui-button[data-state="pressed"] > .tui-button__control:not(:has(> .tui-android-ripple)) {
+  --tui-button-ripple-paint: color-mix(in srgb, transparent, var(--tui-android-ripple-color) var(--tui-button-ripple-opacity));
+  background-image: linear-gradient(var(--tui-button-ripple-paint), var(--tui-button-ripple-paint));
+}
+
+.tui-button__control:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+  background: var(--tui-button-disabled-fill);
+  color: var(--tui-button-disabled-ink);
+  cursor: default;
+}
+
+tui-button[data-state="loading"] > .tui-button__control {
+  color: transparent;
+  cursor: progress;
+}
+
+tui-button:is([data-skeleton], [data-state="loading"]) > .tui-button__control > :not(.tui-button__loader) {
+  opacity: 0;
+}
+
+tui-button[data-skeleton] .tui-button__control {
+  background: var(--tui-service-skeleton);
+  opacity: 1;
+}
+
+.tui-button__loader {
+  --tui-loader-size: var(--tui-button-loader-size);
+  --tui-loader-color: var(--tui-button-loader-ink, var(--tui-button-ink));
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+tui-button[data-variant="cell"] {
+  --tui-button-height: var(--tui-button-cell-height);
+  --tui-button-radius: 0px;
+  --tui-button-pad-block: 18px;
+  --tui-button-label-min: 0px;
+  --tui-button-label-pad: 0px;
+  --tui-button-fill: transparent;
+  --tui-button-active-fill: var(--tui-background-neutral-1);
+  --tui-button-disabled-fill: transparent;
+  --tui-button-ink: var(--tui-text-action);
+  --tui-android-ripple-color: var(--tui-service-android-ripple);
+}
+
+tui-button[data-variant="cell"]:where(:not([hidden])) { display: grid; }
+tui-button[data-variant="cell"][data-appearance="destructive"] { --tui-button-ink: var(--tui-text-negative); }
+tui-button[data-variant="cell"][data-compact] { --tui-button-pad-block: 14px; --tui-button-height: 48px; }
+tui-button[data-variant="cell"][data-state="loading"] { --tui-button-height: 56px; }
+tui-button[data-variant="link"][data-state="loading"] {
+  --tui-button-height: 24px;
+  --tui-button-loader-size: 24px;
+  --tui-button-loader-ink: var(--tui-status-info);
+}
+
+tui-button[data-variant="add-card"] {
+  --tui-button-height: 36px;
+  --tui-button-radius: 6px;
+  --tui-button-pad: 0px;
+  --tui-button-icon-size: 16px;
+  --tui-button-fill: var(--tui-background-neutral-1-on-dark);
+  --tui-button-active-fill: var(--tui-button-fill);
+  --tui-button-ink: var(--tui-text-primary-on-dark);
+  --tui-android-ripple-color: var(--tui-service-android-ripple-on-light);
+  inline-size: min(100%, var(--tui-button-add-width, 54px));
+}
+
+tui-button[data-variant="add-card"][data-size="medium"] {
+  --tui-button-add-width: 48px;
+  --tui-button-height: 32px;
+  --tui-button-icon-size: 14px;
+}
+
+tui-button[data-variant="add-card"][data-size="small"] {
+  --tui-button-add-width: 40px;
+  --tui-button-height: 26px;
+  --tui-button-icon-size: 12px;
+}
+
+tui-button[data-variant="add-card"] > .tui-button__control {
+  transition: scale var(--tui-duration-fast) var(--tui-curve-productive-standard);
+}
+tui-button[data-variant="add-card"][data-state="pressed"] > .tui-button__control,
+tui-button[data-variant="add-card"] > .tui-button__control:active { scale: var(--tui-button-press-scale); }
+
+tui-button:is([data-variant="share"], [data-variant="like"]) {
+  --tui-button-height: 44px;
+  --tui-button-radius: 22px;
+  --tui-button-pad: 10px;
+}
+[data-tui-platform="android"] tui-button[data-variant="share"] { --tui-button-press-amount: 100%; }
+tui-button[data-variant="like"] .tui-button__control[aria-pressed="false"] .tui-button__icon--selected,
+tui-button[data-variant="like"] .tui-button__control[aria-pressed="true"] .tui-button__icon--unselected,
+[data-tui-platform="ios"] tui-button .tui-button__icon--android,
+[data-tui-platform="android"] tui-button .tui-button__icon--ios { display: none; }
+tui-button[data-variant="like"] .tui-button__icon--selected { color: var(--tui-text-negative); }
+
+tui-button[data-variant="tooltip"] {
+  --tui-button-height: 22px;
+  --tui-button-radius: 22px;
+  --tui-button-pad: 0px;
+  --tui-button-fill: var(--tui-background-neutral-1);
+  --tui-button-active-fill: var(--tui-background-neutral-1-pressed);
+  --tui-button-ink: var(--tui-text-secondary);
+  --tui-android-ripple-color: var(--tui-service-android-ripple);
+}
+
+tui-button[data-variant="tooltip"] .tui-button__control[aria-expanded="true"] {
+  --tui-button-fill: var(--tui-background-accent-2);
+  --tui-button-active-fill: var(--tui-background-accent-2-pressed);
+  --tui-button-ink: var(--tui-text-primary-on-dark);
+}
+
+tui-button[data-variant="tooltip"] .tui-button__control::before {
+  position: absolute;
+  inline-size: 12px;
+  block-size: 12px;
+  background: currentColor;
+  mask: url("./header/hint.svg") center / contain no-repeat;
+  content: "";
+}
+
+tui-button[data-variant="subscription"] {
+  --tui-button-label-min: 0px;
+  --tui-button-ink: var(--tui-text-primary-on-opposite);
+  --tui-button-disabled-ink: var(--tui-text-primary);
+}
+
+tui-button[data-variant="subscription"]:not([data-size="medium"], [data-size="small"], [data-state="loading"]) {
+  --tui-button-height: var(--tui-button-subscription-large-height);
+  --tui-button-pad-block: 14px;
+}
+
+tui-button[data-variant="subscription"][data-appearance="premium"] {
+  --tui-button-fill: transparent;
+  --tui-button-active-fill: transparent;
+  --tui-button-ink: var(--tui-text-primary-on-light);
+  --tui-button-active-ink: var(--tui-text-tertiary-on-light);
+  --tui-android-ripple-color: var(--tui-service-android-ripple-on-light);
+}
+
+tui-button[data-variant="subscription"][data-appearance="premium"]:not([data-skeleton], [data-state="disabled"]) .tui-button__control:not(:disabled)::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tui-gradient-brand-ts-premium) center / 100% 100% no-repeat;
+  content: "";
+}
+
+tui-button[data-variant="subscription"][data-appearance="premium"] { --tui-button-brand: url("./button/subscription-premium.svg"); --tui-button-brand-width: 88px; }
+tui-button[data-variant="subscription"][data-brand="pro"] { --tui-button-brand: url("./button/subscription-pro.svg"); --tui-button-brand-width: 48.57px; }
+tui-button[data-variant="subscription"][data-brand="private"] { --tui-button-brand: url("./button/subscription-private.svg"); --tui-button-brand-width: 82px; }
+tui-button[data-variant="subscription"] .tui-button__brand { block-size: 20px; }
+
+tui-button[data-variant="wallet"] {
+  --tui-button-pad: 12px;
+  --tui-button-pad-block: 10px;
+  --tui-button-label-min: 0px;
+  --tui-button-label-pad: 0px;
+  --tui-button-gap: 6px;
+  --tui-button-disabled-fill: var(--tui-button-fill);
+  --tui-button-disabled-ink: var(--tui-button-ink);
+}
+
+tui-button[data-variant="wallet"][data-state="disabled"] .tui-button__control { opacity: .5; }
+tui-button[data-brand="tpay"] { --tui-button-brand: url("./button/wallet-tpay.svg"); --tui-button-brand-width: 58px; }
+tui-button[data-brand="google"] { --tui-button-brand: url("./button/wallet-google.svg"); --tui-button-brand-width: 44px; }
+tui-button[data-brand="samsung"] { --tui-button-brand: url("./button/wallet-samsung.svg"); --tui-button-brand-width: 108px; }
+tui-button[data-brand="mir"] {
+  --tui-button-brand: url("./button/wallet-mir.svg");
+  --tui-button-brand-width: 67px;
+  --tui-button-fill: var(--tui-brand-mir-pay);
+  --tui-button-ink: var(--tui-text-primary-on-dark);
+  --tui-android-ripple-color: var(--tui-service-android-ripple-on-dark);
+}
+
+tui-button[data-brand="apple"] {
+  --tui-button-brand: url("./button/wallet-apple.svg");
+  --tui-button-brand-width: 255px;
+  --tui-button-fill: var(--tui-background-accent-on-light);
+  --tui-button-active-fill: var(--tui-button-fill);
+}
+tui-button[data-brand="apple"] .tui-button__content { inline-size: 100%; }
+tui-button[data-brand="apple"] .tui-button__brand { block-size: 28px; }
+
+.tui-button__brand {
+  flex: none;
+  inline-size: var(--tui-button-brand-width);
+  max-inline-size: 100%;
+  block-size: 24px;
+  background: var(--tui-button-brand) center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  tui-button[data-variant="add-card"] > .tui-button__control { transition: none; scale: 1; }
+}

@@ -1,0 +1,18 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tui-ic-medium / check-circle">
+<mask id="mask0_11_22499" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="1" y="1" width="22" height="22">
+<g id="Mask">
+<path id="Mask_2" d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23ZM10.9376 16.5509L18.0087 9.47983L17.6349 9.10603C16.7479 8.21904 15.3098 8.21902 14.4228 9.10599L10.9376 12.5911L9.78594 11.4394C8.89892 10.5524 7.46077 10.5524 6.57378 11.4395L6.2 11.8133L10.9376 16.5509Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_11_22499)"/>
+</g>
+</mask>
+<g mask="url(#mask0_11_22499)">
+<rect id="Color" width="24" height="24" fill="black"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_11_22499" x1="5" y1="5" x2="19" y2="19" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.95"/>
+<stop offset="1" stop-opacity="0.65"/>
+</linearGradient>
+</defs>
+</svg>

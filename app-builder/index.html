@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru" data-tui-platform="desktop" data-tui-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Локальный конструктор мобильных экранов из компонентов Taiga UI.">
+  <title>Конструктор мобильных экранов</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../tui-web/tokens.css">
+  <link rel="stylesheet" href="../tui-web/typography/fonts.css">
+  <link rel="stylesheet" href="../tui-web/typography/tokens.css">
+  <link rel="stylesheet" href="../tui-web/icons/icon.css">
+  <link rel="stylesheet" href="../tui-web/system-status-bar.css">
+  <link rel="stylesheet" href="../tui-web/appbar.css">
+  <link rel="stylesheet" href="../tui-web/header.css">
+  <link rel="stylesheet" href="../tui-web/card-medium.css">
+  <link rel="stylesheet" href="../tui-web/card-large.css">
+  <link rel="stylesheet" href="../tui-web/avatar.css">
+  <link rel="stylesheet" href="../tui-web/cell.css">
+  <link rel="stylesheet" href="../tui-web/notification.css">
+  <link rel="stylesheet" href="../tui-web/button.css">
+  <link rel="stylesheet" href="../tui-web/chip.css">
+  <link rel="stylesheet" href="../tui-web/selection-controls.css">
+  <link rel="stylesheet" href="../tui-web/android-ripple.css">
+  <link rel="stylesheet" href="icons.css?v=property-panel">
+  <link rel="stylesheet" href="builder.css?v=property-group-motion">
+  <link rel="stylesheet" href="presets.css?v=archive">
+  <script defer src="../tui-web/system-status-bar.js"></script>
+  <script defer src="../tui-web/android-ripple.js"></script>
+  <script defer src="../tui-web/appbar.js"></script>
+  <script defer src="../tui-web/header.js"></script>
+  <script defer src="../tui-web/card-medium.js"></script>
+  <script defer src="../tui-web/card-large.js"></script>
+  <script defer src="../tui-web/avatar.js"></script>
+  <script defer src="../tui-web/selection-controls.js"></script>
+  <script defer src="../tui-web/cell.js"></script>
+  <script defer src="../tui-web/notification.js"></script>
+  <script defer src="../tui-web/button.js"></script>
+  <script defer src="../tui-web/chip.js"></script>
+  <script defer src="components.js?v=property-panel"></script>
+  <script defer src="builder.js?v=presets"></script>
+  <script defer src="presets.js?v=archive"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><span class="tui-icon" data-icon="brand" aria-hidden="true"></span></span>
+      <h1>Конструктор</h1>
+    </div>
+    <div class="studio-tabs" role="tablist" aria-label="Разделы конструктора">
+      <button id="screens-tab" type="button" role="tab" aria-selected="true" aria-controls="screen-editor">Экраны</button>
+      <button id="presets-tab" type="button" role="tab" aria-selected="false" aria-controls="preset-workspace" tabindex="-1">Пресеты</button>
+    </div>
+    <div class="topbar-tools" id="screen-editor-tools">
+      <span class="save-status" id="save-status"><span class="tui-icon" data-icon="check" aria-hidden="true"></span><span id="save-label">Сохранено локально</span></span>
+      <button class="tool catalog-toggle" id="catalog-toggle" type="button" aria-controls="library" aria-expanded="false" aria-label="Компоненты" title="Компоненты"><span class="tui-icon" data-icon="brand" aria-hidden="true"></span></button>
+      <button class="preview-toggle" id="preview-toggle" type="button" aria-pressed="false" aria-label="Предпросмотр" title="Предпросмотр"><span class="tui-icon" data-icon="play" aria-hidden="true"></span><span id="preview-label">Предпросмотр</span></button>
+    </div>
+  </header>
+  <div class="editor" id="screen-editor" role="tabpanel" aria-labelledby="screens-tab" tabindex="0">
+    <aside class="library" id="library" aria-labelledby="library-title">
+      <div class="catalog-panel" id="catalog-panel">
+        <div class="library-head">
+          <div class="library-heading"><h2 id="library-title">Компоненты</h2><span class="library-name">Taiga UI</span></div>
+          <label class="search"><span class="tui-icon" data-icon="search" aria-hidden="true"></span><input id="search" type="search" placeholder="Поиск компонентов" aria-label="Поиск компонентов" autocomplete="off"></label>
+        </div>
+        <div class="catalog" id="catalog"></div>
+        <div class="library-hint"><span class="tui-icon" data-icon="drag" aria-hidden="true"></span><span>Перетащите компонент на экран или нажмите, чтобы добавить</span></div>
+      </div>
+      <section class="block-properties" id="block-properties" data-tui-platform="ios" data-tui-theme="day" aria-labelledby="block-properties-title" hidden>
+        <div class="block-properties-head">
+          <tui-button class="block-properties-back" data-appearance="secondary" data-size="small">
+            <button class="tui-button__control" id="back-to-catalog" type="button">
+              <span class="tui-button__content">
+                <span class="tui-icon" data-icon="property-back" aria-hidden="true"></span>
+                <span class="tui-button__label">Компоненты</span>
+              </span>
+            </button>
+          </tui-button>
+          <tui-header data-size="large">
+            <div class="tui-header__copy">
+              <h2 class="tui-header__title" id="block-properties-title"></h2>
+              <p class="tui-header__subtitle" id="block-properties-subtitle"></p>
+            </div>
+          </tui-header>
+        </div>
+        <div class="block-property-fields" id="block-property-fields"></div>
+      </section>
+    </aside>
+    <main class="workspace" aria-label="Редактор мобильных экранов">
+      <div class="workspace-bar">
+        <div class="screen-tools">
+          <nav class="screens" id="screens" aria-label="Экраны приложения"></nav>
+          <button class="tool add-screen" id="add-screen" type="button" aria-label="Добавить экран" title="Добавить экран"><span class="tui-icon" data-icon="plus" aria-hidden="true"></span></button>
+        </div>
+        <div class="device-tools">
+          <div class="segmented preset-control" role="group" aria-label="Устройство">
+            <button type="button" data-preset="ios" aria-pressed="true" aria-label="iOS 375 на 812">iOS</button>
+            <button type="button" data-preset="android" aria-pressed="false" aria-label="Android 360 на 800">Android</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Тема телефона">
+            <button type="button" data-theme="day" aria-pressed="true" aria-label="Светлая тема" title="Светлая тема"><span class="tui-icon" data-icon="sun" aria-hidden="true"></span></button>
+            <button type="button" data-theme="night" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><span class="tui-icon" data-icon="moon" aria-hidden="true"></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-view" id="stage-view">
+          <div class="device" id="device">
+            <div class="device-caption" id="device-caption">
+              <span class="device-name" id="screen-name"></span>
+              <button class="tool screen-settings" id="screen-settings" type="button" aria-label="Настройки экрана" title="Настройки экрана"><span class="tui-icon" data-icon="settings" aria-hidden="true"></span></button>
+            </div>
+            <div class="phone-elevation" id="phone-elevation">
+              <section class="phone" id="phone" aria-label="Экран телефона" data-tui-platform="ios" data-tui-theme="day">
+                <div class="phone-viewport" id="phone-viewport">
+                  <div class="phone-screens" id="phone-screens">
+                    <div class="phone-page" id="phone-page">
+                      <div class="phone-appbar" id="phone-appbar"></div>
+                      <div class="phone-scroll" id="phone-scroll"><div class="blocks" id="blocks"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <system-status-bar id="status-bar" data-device="iphone-11-pro"></system-status-bar>
+                <div class="home-area" id="home-area" aria-hidden="true"><span></span></div>
+              </section>
+            </div>
+            <div class="block-toolbar" id="block-toolbar" data-tui-platform="ios" data-tui-theme="day" hidden role="group" aria-label="Действия с компонентом">
+              <tui-button data-variant="like" data-appearance="secondary" data-size="medium" data-content="icon">
+                <button class="tui-button__control" id="duplicate-block" type="button" aria-label="Дублировать компонент" title="Дублировать компонент">
+                  <span class="tui-button__content"><span class="tui-icon tui-button__icon" data-icon="plus" aria-hidden="true"></span></span>
+                </button>
+              </tui-button>
+              <tui-button data-variant="like" data-appearance="secondary" data-size="medium" data-content="icon">
+                <button class="tui-button__control" id="delete-block" type="button" aria-label="Удалить компонент" title="Удалить компонент">
+                  <span class="tui-button__content"><span class="tui-icon tui-button__icon" data-icon="trash" aria-hidden="true"></span></span>
+                </button>
+              </tui-button>
+            </div>
+            <div class="screen-links" id="screen-links" hidden>
+              <svg class="screen-link-lines" id="screen-link-lines" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient class="screen-link-gradient" id="screen-link-gradient">
+                    <stop offset="0" stop-opacity="0"></stop>
+                    <stop offset="1" stop-opacity="1"></stop>
+                  </linearGradient>
+                </defs>
+                <g id="screen-link-paths"></g>
+              </svg>
+              <nav class="linked-screens incoming-screens" id="incoming-screens" aria-label="Экраны, из которых можно перейти" hidden></nav>
+              <nav class="linked-screens outgoing-screens" id="linked-screens" aria-label="Экраны назначения" hidden></nav>
+            </div>
+          </div>
+        </div>
+        <div class="zoom" role="group" aria-label="Масштаб экрана">
+          <button class="tool" id="zoom-out" type="button" aria-label="Уменьшить масштаб" title="Уменьшить масштаб"><span class="tui-icon" data-icon="minus" aria-hidden="true"></span></button>
+          <output id="zoom-value" aria-label="Текущий масштаб"></output>
+          <button class="tool" id="zoom-in" type="button" aria-label="Увеличить масштаб" title="Увеличить масштаб"><span class="tui-icon" data-icon="plus" aria-hidden="true"></span></button>
+          <button class="tool zoom-fit" id="zoom-fit" type="button" aria-label="Вписать экран" title="Вписать экран"><span class="tui-icon" data-icon="fit" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="preset-workspace" id="preset-workspace" role="tabpanel" aria-labelledby="presets-tab" tabindex="0" hidden>
+    <main class="preset-page" id="preset-page" aria-label="Пресеты"></main>
+  </div>
+  <dialog class="preset-dialog" id="preset-dialog" aria-labelledby="preset-dialog-title">
+    <form class="preset-dialog-form" id="preset-dialog-form">
+      <header class="preset-dialog-header">
+        <button class="tool" id="preset-dialog-back" type="button" aria-label="Назад" title="Назад" hidden><span class="tui-icon" data-icon="property-back" aria-hidden="true"></span></button>
+        <h2 id="preset-dialog-title" tabindex="-1"></h2>
+        <button class="tool" id="preset-dialog-close" type="button" aria-label="Закрыть" title="Закрыть"><span class="tui-icon" data-icon="close" aria-hidden="true"></span></button>
+      </header>
+      <div class="preset-dialog-content" id="preset-dialog-content"></div>
+      <footer class="preset-dialog-actions" id="preset-dialog-actions"></footer>
+    </form>
+  </dialog>
+  <dialog id="properties" aria-labelledby="properties-title">
+    <form id="properties-form">
+      <div class="dialog-head"><h2 id="properties-title"></h2><button class="tool" id="close-dialog" type="button" aria-label="Закрыть" title="Закрыть"><span class="tui-icon" data-icon="close" aria-hidden="true"></span></button></div>
+      <div class="property-fields" id="property-fields"></div>
+      <div class="dialog-actions" id="dialog-actions">
+        <button class="tool remove-screen" id="remove-screen" type="button" hidden>Удалить экран</button>
+        <button class="tool dialog-cancel" id="cancel-dialog" type="button">Отмена</button>
+        <button class="dialog-submit" id="dialog-submit" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="sr-only" id="announcement" role="status" aria-atomic="true"></div>
+</body>
+</html>

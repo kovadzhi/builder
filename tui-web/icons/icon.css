@@ -1,0 +1,23 @@
+.tui-icon {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--tui-icon-size, 1em);
+  aspect-ratio: var(--tui-icon-ratio, 1);
+  background-color: currentColor;
+  mask-image: var(--tui-icon-mask);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-mode: alpha;
+}
+
+.tui-button-icon-library {
+  position: absolute;
+  pointer-events: none;
+}
+
+.tui-button-icon {
+  display: block;
+  flex: none;
+  pointer-events: none;
+}

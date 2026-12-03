@@ -1,0 +1,291 @@
+:root,
+[data-tui-platform="ios"] {
+  --tui-card-medium-pressed-scale: .95;
+  --tui-card-medium-pressed-overlay: transparent;
+  --tui-card-medium-font-family: var(--tui-ios-font-text);
+  --tui-card-medium-title-tracking: -.015rem;
+  --tui-card-medium-notification-font: var(--tui-type-ui-s-font);
+}
+
+[data-tui-platform="android"] {
+  --tui-card-medium-pressed-scale: 1;
+  --tui-card-medium-pressed-overlay: var(--tui-service-android-ripple);
+  --tui-card-medium-font-family: "Roboto";
+  --tui-card-medium-title-tracking: 0;
+  --tui-card-medium-notification-font: var(--tui-type-ui-xs-font);
+}
+
+tui-card-medium {
+  --tui-card-medium-padding: 12px;
+  --tui-card-medium-text-inset: 10px;
+  --tui-card-medium-gap: 12px;
+  --tui-card-medium-radius: 12px;
+  --tui-card-medium-press-duration: 100ms;
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+  block-size: var(--tui-card-medium-block-size, 8.75rem);
+  border-radius: var(--tui-card-medium-custom-radius, var(--tui-card-medium-radius));
+}
+
+tui-card-medium[data-density="normal"] {
+  --tui-card-medium-padding: 16px;
+  --tui-card-medium-text-inset: 14px;
+  --tui-card-medium-gap: 16px;
+  --tui-card-medium-radius: 16px;
+}
+
+tui-card-medium[data-density="spacious"] {
+  --tui-card-medium-padding: 16px;
+  --tui-card-medium-text-inset: 14px;
+  --tui-card-medium-gap: 20px;
+  --tui-card-medium-radius: 20px;
+}
+
+.tui-card-medium__surface {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: var(--tui-card-medium-custom-gap, var(--tui-card-medium-gap));
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 100%;
+  margin: 0;
+  padding: var(--tui-card-medium-custom-padding, var(--tui-card-medium-padding));
+  padding-block-end: var(--tui-card-medium-custom-text-inset, var(--tui-card-medium-text-inset));
+  border: 0;
+  border-radius: inherit;
+  background: var(--tui-card-medium-background, var(--tui-background-neutral-1-opaque));
+  box-shadow: var(--tui-card-medium-shadow, none);
+  color: var(--tui-card-medium-color, var(--tui-text-primary));
+  text-align: start;
+  text-decoration: none;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--tui-duration-moderate) var(--tui-curve-productive-standard),
+    scale var(--tui-card-medium-press-duration) var(--tui-curve-productive-standard);
+}
+
+tui-card-medium[data-text-position="top"] > .tui-card-medium__surface {
+  padding-block-start: var(--tui-card-medium-custom-text-inset, var(--tui-card-medium-text-inset));
+  padding-block-end: var(--tui-card-medium-custom-padding, var(--tui-card-medium-padding));
+}
+
+.tui-card-medium__background {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.tui-card-medium__text {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, max-content);
+  align-content: end;
+  gap: 4px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.tui-card-medium__text:has(> tui-badge[data-variant="notification"]) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.tui-card-medium__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.tui-card-medium__title,
+.tui-card-medium__subtitle {
+  display: block;
+  min-inline-size: 0;
+  min-block-size: 0;
+  max-block-size: calc(var(--tui-card-medium-lines, 2) * 1lh);
+  margin: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.tui-card-medium__title {
+  flex-shrink: 0;
+  max-block-size: min(100%, calc(var(--tui-card-medium-lines, 2) * 1lh));
+  color: var(--tui-card-medium-title-color, inherit);
+}
+
+.tui-card-medium__subtitle { color: var(--tui-card-medium-subtitle-color, inherit); }
+
+.tui-card-medium__title:where(:not([data-tui-typography])) {
+  font: var(--tui-type-ui-m-bold-font);
+  font-family: var(--tui-card-medium-font-family);
+  letter-spacing: var(--tui-card-medium-title-tracking);
+}
+
+.tui-card-medium__subtitle:where(:not([data-tui-typography])) {
+  font: var(--tui-type-ui-s-font);
+  font-family: var(--tui-card-medium-font-family);
+  letter-spacing: var(--tui-type-ui-s-letter-spacing);
+}
+
+:is(.tui-card-medium__title, .tui-card-medium__subtitle)[data-lines="1"] { white-space: nowrap; }
+
+:is(.tui-card-medium__title, .tui-card-medium__subtitle, .tui-card-medium__badge-label)[data-overflow] {
+  --tui-card-medium-fade-direction: to right;
+  --tui-card-medium-fade-start: max(0px, calc(100% - 1lh));
+  mask-image: linear-gradient(black, black),
+    linear-gradient(var(--tui-card-medium-fade-direction), black calc(100% - 1.5em), transparent);
+  mask-size: 100% var(--tui-card-medium-fade-offset, var(--tui-card-medium-fade-start)),
+    100% var(--tui-card-medium-fade-line, 1lh);
+  mask-position: top, 0px var(--tui-card-medium-fade-offset, 100%);
+  mask-repeat: no-repeat;
+}
+
+:is(.tui-card-medium__title, .tui-card-medium__subtitle, .tui-card-medium__badge-label)[data-overflow]:dir(rtl) {
+  --tui-card-medium-fade-direction: to left;
+}
+
+.tui-card-medium__media {
+  order: -1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+tui-card-medium[data-text-position="top"] .tui-card-medium__text { align-content: start; }
+tui-card-medium[data-text-position="top"] .tui-card-medium__media { order: 0; }
+
+.tui-card-medium__icon {
+  flex: none;
+  display: block;
+  inline-size: 30px;
+  block-size: 30px;
+  color: var(--tui-card-medium-icon-color, var(--tui-status-info));
+}
+
+tui-card-medium tui-avatar-stack {
+  display: inline-flex;
+  flex: none;
+}
+
+tui-card-medium tui-avatar-stack > tui-avatar + tui-avatar {
+  margin-inline-start: -12px;
+  mask: url("./card-medium/avatar-overlap.svg") 7.5px 0 / 33px 40px no-repeat;
+}
+
+tui-card-medium tui-avatar-stack:dir(rtl) > tui-avatar + tui-avatar,
+tui-card-medium tui-avatar-stack:dir(rtl) > tui-avatar + tui-avatar .tui-avatar__surface { scale: -1 1; }
+
+tui-card-medium tui-badge[data-variant="subscription"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 20px;
+  padding: 2px 6px 2px 4px;
+  border-radius: 100px;
+  background: var(--tui-brand-pro);
+  color: var(--tui-text-primary-on-light);
+  font: var(--tui-type-ui-s-bold-font);
+  font-family: var(--tui-card-medium-font-family);
+  letter-spacing: var(--tui-type-ui-s-bold-letter-spacing);
+}
+
+.tui-card-medium__badge-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+tui-card-medium tui-badge[data-variant="subscription"] > img { flex: none; }
+
+tui-card-medium tui-badge[data-variant="notification"] {
+  display: inline-grid;
+  flex: none;
+  align-self: start;
+  place-items: center;
+  min-inline-size: 18px;
+  min-block-size: 18px;
+  padding-inline: 4px;
+  border-radius: 20px;
+  background: var(--tui-component-badge-notification);
+  color: var(--tui-text-primary-on-dark);
+  font: var(--tui-card-medium-notification-font);
+  font-family: var(--tui-card-medium-font-family);
+}
+
+.tui-card-medium__control {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+:is(button:enabled, a[href], label:has(> .tui-card-medium__control:enabled)).tui-card-medium__surface {
+  cursor: pointer;
+}
+
+:is(button:enabled, a[href], label:has(> .tui-card-medium__control:enabled)).tui-card-medium__surface:active {
+  scale: var(--tui-card-medium-pressed-scale);
+}
+
+:is(button:enabled, a[href], label:has(> .tui-card-medium__control:enabled)).tui-card-medium__surface:active:not(:has(> .tui-android-ripple))::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tui-card-medium-pressed-overlay);
+  content: "";
+}
+
+.tui-card-medium__surface:focus-visible,
+.tui-card-medium__surface:has(> .tui-card-medium__control:focus-visible) {
+  outline: 2px solid var(--tui-border-focus);
+  outline-offset: 2px;
+}
+
+:is(tui-card-medium[data-selected], tui-card-medium:has(> .tui-card-medium__surface > .tui-card-medium__control:checked))
+  > .tui-card-medium__surface::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--tui-border-selected);
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+}
+
+tui-card-medium::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tui-service-skeleton);
+  opacity: 0;
+  pointer-events: none;
+  content: "";
+  transition: opacity var(--tui-duration-moderate) var(--tui-curve-productive-standard);
+}
+
+tui-card-medium[data-skeleton]::before { opacity: 1; transition: none; }
+tui-card-medium[data-skeleton] > .tui-card-medium__surface { visibility: hidden; opacity: 0; transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  tui-card-medium::before, .tui-card-medium__surface { transition: none; }
+  :is(button:enabled, a[href], label:has(> .tui-card-medium__control:enabled)).tui-card-medium__surface:active { scale: 1; }
+}

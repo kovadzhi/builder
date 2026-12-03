@@ -1,0 +1,31 @@
+:root,
+[data-tui-platform="ios"] { --tui-android-ripple-display: none; }
+[data-tui-platform="android"] { --tui-android-ripple-display: block; }
+
+:where(.tui-android-ripple-surface:has(> .tui-android-ripple)) {
+  position: relative;
+  isolation: isolate;
+}
+
+.tui-android-ripple {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: var(--tui-android-ripple-display);
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.tui-android-ripple__disc {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: var(--tui-android-ripple-diameter);
+  block-size: var(--tui-android-ripple-diameter);
+  border-radius: 50%;
+  background-color: var(--tui-android-ripple-color, var(--tui-service-android-ripple));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tui-android-ripple { display: none; }
+}

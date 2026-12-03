@@ -1,0 +1,370 @@
+/* Типографика TUI Foundations. Генерируется из переменных Figma. */
+
+:root, [data-tui-platform="ios"]:where(:not([data-tui-typography-platform])), [data-tui-typography-platform="ios"] {
+  --tui-type-heading-mobile-l-font: 700 1.875rem / 2.25rem var(--tui-ios-font);
+  --tui-type-heading-mobile-l-letter-spacing: 0.025rem;
+  --tui-type-heading-mobile-m-font: 700 1.25rem / 1.5rem var(--tui-ios-font);
+  --tui-type-heading-mobile-m-letter-spacing: -0.028125rem;
+  --tui-type-heading-mobile-s-bold-font: 700 1.0625rem / 1.25rem var(--tui-ios-font);
+  --tui-type-heading-mobile-s-bold-letter-spacing: -0.026875rem;
+  --tui-type-heading-mobile-s-font: 600 1.0625rem / 1.25rem var(--tui-ios-font);
+  --tui-type-heading-mobile-s-letter-spacing: -0.026875rem;
+  --tui-type-body-l-bold-font: 700 1.0625rem / 1.5rem var(--tui-ios-font);
+  --tui-type-body-l-bold-letter-spacing: -0.026875rem;
+  --tui-type-body-l-font: 400 1.0625rem / 1.5rem var(--tui-ios-font);
+  --tui-type-body-l-letter-spacing: -0.026875rem;
+  --tui-type-body-m-bold-font: 600 0.9375rem / 1.25rem var(--tui-ios-font);
+  --tui-type-body-m-bold-letter-spacing: -0.014375rem;
+  --tui-type-body-m-font: 400 0.9375rem / 1.25rem var(--tui-ios-font);
+  --tui-type-body-m-letter-spacing: -0.014375rem;
+  --tui-type-body-s-bold-font: 600 0.8125rem / 1.125rem var(--tui-ios-font);
+  --tui-type-body-s-bold-letter-spacing: -0.005rem;
+  --tui-type-body-s-font: 400 0.8125rem / 1.125rem var(--tui-ios-font);
+  --tui-type-body-s-letter-spacing: -0.005rem;
+  --tui-type-body-xs-bold-font: 600 0.75rem / 1.0625rem var(--tui-ios-font);
+  --tui-type-body-xs-bold-letter-spacing: 0rem;
+  --tui-type-body-xs-font: 400 0.75rem / 1.0625rem var(--tui-ios-font);
+  --tui-type-body-xs-letter-spacing: 0rem;
+  --tui-type-ui-l-bold-font: 700 1.0625rem / 1.25rem var(--tui-ios-font);
+  --tui-type-ui-l-bold-letter-spacing: -0.026875rem;
+  --tui-type-ui-l-font: 400 1.0625rem / 1.25rem var(--tui-ios-font);
+  --tui-type-ui-l-letter-spacing: -0.026875rem;
+  --tui-type-ui-m-bold-font: 600 0.9375rem / 1.125rem var(--tui-ios-font);
+  --tui-type-ui-m-bold-letter-spacing: -0.014375rem;
+  --tui-type-ui-m-font: 400 0.9375rem / 1.125rem var(--tui-ios-font);
+  --tui-type-ui-m-letter-spacing: -0.014375rem;
+  --tui-type-ui-s-bold-font: 600 0.8125rem / 1rem var(--tui-ios-font);
+  --tui-type-ui-s-bold-letter-spacing: -0.005rem;
+  --tui-type-ui-s-font: 400 0.8125rem / 1rem var(--tui-ios-font);
+  --tui-type-ui-s-letter-spacing: -0.005rem;
+  --tui-type-ui-xs-bold-font: 600 0.75rem / 0.875rem var(--tui-ios-font);
+  --tui-type-ui-xs-bold-letter-spacing: 0rem;
+  --tui-type-ui-xs-font: 400 0.75rem / 0.875rem var(--tui-ios-font);
+  --tui-type-ui-xs-letter-spacing: 0rem;
+  --tui-type-ui-2xs-bold-font: 600 0.6875rem / 0.8125rem var(--tui-ios-font);
+  --tui-type-ui-2xs-bold-letter-spacing: 0.00375rem;
+  --tui-type-ui-2xs-font: 400 0.6875rem / 0.8125rem var(--tui-ios-font);
+  --tui-type-ui-2xs-letter-spacing: 0.00375rem;
+  --tui-type-ui-3xs-bold-font: 700 0.5625rem / 0.6875rem var(--tui-ios-font);
+  --tui-type-ui-3xs-bold-letter-spacing: 0.010625rem;
+  --tui-type-ui-3xs-font: 400 0.5625rem / 0.6875rem var(--tui-ios-font);
+  --tui-type-ui-3xs-letter-spacing: 0.010625rem;
+  --tui-type-caps-s-bold-font: 500 0.8125rem / 1rem var(--tui-ios-font);
+  --tui-type-caps-s-bold-letter-spacing: -0.005rem;
+  --tui-type-caps-s-font: 400 0.8125rem / 1rem var(--tui-ios-font);
+  --tui-type-caps-s-letter-spacing: -0.005rem;
+  --tui-type-caps-2xs-bold-font: 500 0.6875rem / 0.8125rem var(--tui-ios-font);
+  --tui-type-caps-2xs-bold-letter-spacing: 0.00375rem;
+  --tui-type-caps-2xs-font: 400 0.6875rem / 0.8125rem var(--tui-ios-font);
+  --tui-type-caps-2xs-letter-spacing: 0.00375rem;
+  --tui-type-numbers-2xl-font: 700 3rem / 3.5625rem var(--tui-ios-font-rounded);
+  --tui-type-numbers-2xl-letter-spacing: 0.021875rem;
+  --tui-type-numbers-xl-font: 700 1.875rem / 2.25rem var(--tui-ios-font-rounded);
+  --tui-type-numbers-xl-letter-spacing: 0.023125rem;
+  --tui-type-numbers-m-font: 700 1.25rem / 1.5rem var(--tui-ios-font-rounded);
+  --tui-type-numbers-m-letter-spacing: 0.0225rem;
+  --tui-type-code-m-font: 400 0.9375rem / 1.25rem "JetBrains Mono";
+  --tui-type-code-m-letter-spacing: 0rem;
+  --tui-type-code-s-font: 400 0.8125rem / 1rem "JetBrains Mono";
+  --tui-type-code-s-letter-spacing: 0rem;
+}
+
+[data-tui-platform="android"]:where(:not([data-tui-typography-platform])), [data-tui-typography-platform="android"] {
+  --tui-type-heading-mobile-l-font: 700 1.75rem / 2.0625rem "Roboto";
+  --tui-type-heading-mobile-l-letter-spacing: 0rem;
+  --tui-type-heading-mobile-m-font: 700 1.25rem / 1.5rem "Roboto";
+  --tui-type-heading-mobile-m-letter-spacing: 0rem;
+  --tui-type-heading-mobile-s-bold-font: 700 1rem / 1.1875rem "Roboto";
+  --tui-type-heading-mobile-s-bold-letter-spacing: 0rem;
+  --tui-type-heading-mobile-s-font: 500 1rem / 1.1875rem "Roboto";
+  --tui-type-heading-mobile-s-letter-spacing: 0rem;
+  --tui-type-body-l-bold-font: 700 1rem / 1.4375rem "Roboto";
+  --tui-type-body-l-bold-letter-spacing: 0rem;
+  --tui-type-body-l-font: 400 1rem / 1.4375rem "Roboto";
+  --tui-type-body-l-letter-spacing: 0rem;
+  --tui-type-body-m-bold-font: 500 0.875rem / 1.25rem "Roboto";
+  --tui-type-body-m-bold-letter-spacing: 0rem;
+  --tui-type-body-m-font: 400 0.875rem / 1.25rem "Roboto";
+  --tui-type-body-m-letter-spacing: 0rem;
+  --tui-type-body-s-bold-font: 500 0.8125rem / 1.125rem "Roboto";
+  --tui-type-body-s-bold-letter-spacing: 0rem;
+  --tui-type-body-s-font: 400 0.8125rem / 1.125rem "Roboto";
+  --tui-type-body-s-letter-spacing: 0rem;
+  --tui-type-body-xs-bold-font: 500 0.75rem / 1.0625rem "Roboto";
+  --tui-type-body-xs-bold-letter-spacing: 0rem;
+  --tui-type-body-xs-font: 400 0.75rem / 1.0625rem "Roboto";
+  --tui-type-body-xs-letter-spacing: 0rem;
+  --tui-type-ui-l-bold-font: 700 1rem / 1.1875rem "Roboto";
+  --tui-type-ui-l-bold-letter-spacing: 0rem;
+  --tui-type-ui-l-font: 400 1rem / 1.1875rem "Roboto";
+  --tui-type-ui-l-letter-spacing: 0rem;
+  --tui-type-ui-m-bold-font: 500 0.875rem / 1rem "Roboto";
+  --tui-type-ui-m-bold-letter-spacing: 0rem;
+  --tui-type-ui-m-font: 400 0.875rem / 1rem "Roboto";
+  --tui-type-ui-m-letter-spacing: 0rem;
+  --tui-type-ui-s-bold-font: 500 0.8125rem / 0.9375rem "Roboto";
+  --tui-type-ui-s-bold-letter-spacing: 0rem;
+  --tui-type-ui-s-font: 400 0.8125rem / 0.9375rem "Roboto";
+  --tui-type-ui-s-letter-spacing: 0rem;
+  --tui-type-ui-xs-bold-font: 500 0.75rem / 0.875rem "Roboto";
+  --tui-type-ui-xs-bold-letter-spacing: 0rem;
+  --tui-type-ui-xs-font: 400 0.75rem / 0.875rem "Roboto";
+  --tui-type-ui-xs-letter-spacing: 0rem;
+  --tui-type-ui-2xs-bold-font: 700 0.6875rem / 0.8125rem "Roboto";
+  --tui-type-ui-2xs-bold-letter-spacing: 0rem;
+  --tui-type-ui-2xs-font: 400 0.6875rem / 0.8125rem "Roboto";
+  --tui-type-ui-2xs-letter-spacing: 0rem;
+  --tui-type-ui-3xs-bold-font: 500 0.5625rem / 0.625rem "Roboto";
+  --tui-type-ui-3xs-bold-letter-spacing: 0rem;
+  --tui-type-ui-3xs-font: 400 0.5625rem / 0.625rem "Roboto";
+  --tui-type-ui-3xs-letter-spacing: 0rem;
+  --tui-type-caps-s-bold-font: 500 0.8125rem / 0.9375rem "Roboto";
+  --tui-type-caps-s-bold-letter-spacing: 0rem;
+  --tui-type-caps-s-font: 400 0.8125rem / 0.9375rem "Roboto";
+  --tui-type-caps-s-letter-spacing: 0rem;
+  --tui-type-caps-2xs-bold-font: 500 0.6875rem / 0.8125rem "Roboto";
+  --tui-type-caps-2xs-bold-letter-spacing: 0rem;
+  --tui-type-caps-2xs-font: 400 0.6875rem / 0.8125rem "Roboto";
+  --tui-type-caps-2xs-letter-spacing: 0rem;
+  --tui-type-numbers-2xl-font: 700 3rem / 3.5rem "Open Runde";
+  --tui-type-numbers-2xl-letter-spacing: 0rem;
+  --tui-type-numbers-xl-font: 700 1.875rem / 2.1875rem "Open Runde";
+  --tui-type-numbers-xl-letter-spacing: 0rem;
+  --tui-type-numbers-m-font: 700 1.25rem / 1.5rem "Open Runde";
+  --tui-type-numbers-m-letter-spacing: 0rem;
+  --tui-type-code-m-font: 400 0.9375rem / 1.25rem "JetBrains Mono";
+  --tui-type-code-m-letter-spacing: 0rem;
+  --tui-type-code-s-font: 400 0.8125rem / 1rem "JetBrains Mono";
+  --tui-type-code-s-letter-spacing: 0rem;
+}
+
+:where([data-tui-typography="heading-mobile-l"]) {
+  font: var(--tui-type-heading-mobile-l-font);
+  letter-spacing: var(--tui-type-heading-mobile-l-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="heading-mobile-m"]) {
+  font: var(--tui-type-heading-mobile-m-font);
+  letter-spacing: var(--tui-type-heading-mobile-m-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="heading-mobile-s-bold"]) {
+  font: var(--tui-type-heading-mobile-s-bold-font);
+  letter-spacing: var(--tui-type-heading-mobile-s-bold-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="heading-mobile-s"]) {
+  font: var(--tui-type-heading-mobile-s-font);
+  letter-spacing: var(--tui-type-heading-mobile-s-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="body-l-bold"]) {
+  font: var(--tui-type-body-l-bold-font);
+  letter-spacing: var(--tui-type-body-l-bold-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="body-l"]) {
+  font: var(--tui-type-body-l-font);
+  letter-spacing: var(--tui-type-body-l-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="body-m-bold"]) {
+  font: var(--tui-type-body-m-bold-font);
+  letter-spacing: var(--tui-type-body-m-bold-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="body-m"]) {
+  font: var(--tui-type-body-m-font);
+  letter-spacing: var(--tui-type-body-m-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="body-s-bold"]) {
+  font: var(--tui-type-body-s-bold-font);
+  letter-spacing: var(--tui-type-body-s-bold-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="body-s"]) {
+  font: var(--tui-type-body-s-font);
+  letter-spacing: var(--tui-type-body-s-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="body-xs-bold"]) {
+  font: var(--tui-type-body-xs-bold-font);
+  letter-spacing: var(--tui-type-body-xs-bold-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="body-xs"]) {
+  font: var(--tui-type-body-xs-font);
+  letter-spacing: var(--tui-type-body-xs-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="ui-l-bold"]) {
+  font: var(--tui-type-ui-l-bold-font);
+  letter-spacing: var(--tui-type-ui-l-bold-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="ui-l"]) {
+  font: var(--tui-type-ui-l-font);
+  letter-spacing: var(--tui-type-ui-l-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="ui-m-bold"]) {
+  font: var(--tui-type-ui-m-bold-font);
+  letter-spacing: var(--tui-type-ui-m-bold-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="ui-m"]) {
+  font: var(--tui-type-ui-m-font);
+  letter-spacing: var(--tui-type-ui-m-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="ui-s-bold"]) {
+  font: var(--tui-type-ui-s-bold-font);
+  letter-spacing: var(--tui-type-ui-s-bold-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="ui-s"]) {
+  font: var(--tui-type-ui-s-font);
+  letter-spacing: var(--tui-type-ui-s-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="ui-xs-bold"]) {
+  font: var(--tui-type-ui-xs-bold-font);
+  letter-spacing: var(--tui-type-ui-xs-bold-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="ui-xs"]) {
+  font: var(--tui-type-ui-xs-font);
+  letter-spacing: var(--tui-type-ui-xs-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="ui-2xs-bold"]) {
+  font: var(--tui-type-ui-2xs-bold-font);
+  letter-spacing: var(--tui-type-ui-2xs-bold-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="ui-2xs"]) {
+  font: var(--tui-type-ui-2xs-font);
+  letter-spacing: var(--tui-type-ui-2xs-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="ui-3xs-bold"]) {
+  font: var(--tui-type-ui-3xs-bold-font);
+  letter-spacing: var(--tui-type-ui-3xs-bold-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="ui-3xs"]) {
+  font: var(--tui-type-ui-3xs-font);
+  letter-spacing: var(--tui-type-ui-3xs-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="caps-s-bold"]) {
+  font: var(--tui-type-caps-s-bold-font);
+  letter-spacing: var(--tui-type-caps-s-bold-letter-spacing);
+  text-transform: uppercase;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="caps-s"]) {
+  font: var(--tui-type-caps-s-font);
+  letter-spacing: var(--tui-type-caps-s-letter-spacing);
+  text-transform: uppercase;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="caps-2xs-bold"]) {
+  font: var(--tui-type-caps-2xs-bold-font);
+  letter-spacing: var(--tui-type-caps-2xs-bold-letter-spacing);
+  text-transform: uppercase;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="caps-2xs"]) {
+  font: var(--tui-type-caps-2xs-font);
+  letter-spacing: var(--tui-type-caps-2xs-letter-spacing);
+  text-transform: uppercase;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="numbers-2xl"]) {
+  font: var(--tui-type-numbers-2xl-font);
+  letter-spacing: var(--tui-type-numbers-2xl-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="numbers-xl"]) {
+  font: var(--tui-type-numbers-xl-font);
+  letter-spacing: var(--tui-type-numbers-xl-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="numbers-m"]) {
+  font: var(--tui-type-numbers-m-font);
+  letter-spacing: var(--tui-type-numbers-m-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="code-m"]) {
+  font: var(--tui-type-code-m-font);
+  letter-spacing: var(--tui-type-code-m-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}
+
+:where([data-tui-typography="code-s"]) {
+  font: var(--tui-type-code-s-font);
+  letter-spacing: var(--tui-type-code-s-letter-spacing);
+  text-transform: none;
+  font-synthesis: none;
+}

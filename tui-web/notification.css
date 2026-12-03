@@ -1,0 +1,193 @@
+:root,
+[data-tui-platform="ios"] {
+  --tui-notification-font-family: var(--tui-ios-font-text);
+  --tui-notification-large-tracking: -.025625rem;
+  --tui-notification-medium-tracking: -.015rem;
+  --tui-notification-large-text-top: 18px;
+  --tui-notification-medium-text-top: 13px;
+  --tui-notification-medium-text-bottom: 13px;
+  --tui-notification-pale-press-strength: 100%;
+  --tui-notification-press-overlay: none;
+}
+
+[data-tui-platform="android"] {
+  --tui-notification-font-family: "Roboto";
+  --tui-notification-large-tracking: 0;
+  --tui-notification-medium-tracking: 0;
+  --tui-notification-large-text-top: 19px;
+  --tui-notification-medium-text-top: 14px;
+  --tui-notification-medium-text-bottom: 14px;
+  --tui-notification-pale-press-strength: 0%;
+  --tui-notification-press-overlay: linear-gradient(var(--tui-service-android-ripple), var(--tui-service-android-ripple));
+}
+
+tui-notification {
+  --tui-notification-paint: var(--tui-background-neutral-1);
+  --tui-notification-pressed-paint: var(--tui-background-neutral-1-pressed);
+  --tui-notification-leading-image: url("./icons/svg/tui-ic-fixed-color/info-circle-neutral.svg");
+  --tui-notification-leading-mask: url("./icons/svg/tui-ic-medium/info-circle.svg");
+  --tui-notification-font: var(--tui-type-ui-l-font);
+  --tui-notification-tracking: var(--tui-notification-large-tracking);
+  --tui-notification-min-height: 56px;
+  --tui-notification-radius: 16px;
+  --tui-notification-start: 16px;
+  --tui-notification-text-top: var(--tui-notification-large-text-top);
+  --tui-notification-text-bottom: 18px;
+  --tui-notification-leading-size: 24px;
+  display: block;
+  min-inline-size: 0;
+  padding-inline: var(--tui-notification-inset, 16px);
+}
+
+tui-notification[hidden] { display: none; }
+tui-notification[data-inset="flush"] { --tui-notification-inset: 0px; }
+
+tui-notification[data-size="medium"] {
+  --tui-notification-font: var(--tui-type-ui-m-font);
+  --tui-notification-tracking: var(--tui-notification-medium-tracking);
+  --tui-notification-min-height: 44px;
+  --tui-notification-radius: 12px;
+  --tui-notification-start: 12px;
+  --tui-notification-text-top: var(--tui-notification-medium-text-top);
+  --tui-notification-text-bottom: var(--tui-notification-medium-text-bottom);
+}
+
+tui-notification[data-icon-scale="large"] { --tui-notification-leading-size: 1.5rem; }
+
+tui-notification[data-appearance="info"] {
+  --tui-notification-paint: var(--tui-status-info-pale);
+  --tui-notification-pressed-paint: var(--tui-status-info-pale-pressed);
+  --tui-notification-leading-image: url("./icons/svg/tui-ic-fixed-color/info-circle-accent.svg");
+}
+
+tui-notification[data-appearance="success"] {
+  --tui-notification-paint: var(--tui-status-positive-pale);
+  --tui-notification-pressed-paint: var(--tui-status-positive-pale-pressed);
+  --tui-notification-leading-image: url("./icons/svg/tui-ic-fixed-color/check-circle-positive.svg");
+  --tui-notification-leading-mask: url("./icons/svg/tui-ic-medium/check-circle.svg");
+}
+
+tui-notification[data-appearance="warning"] {
+  --tui-notification-paint: var(--tui-status-warning-pale);
+  --tui-notification-pressed-paint: var(--tui-status-warning-pale-pressed);
+  --tui-notification-leading-image: url("./icons/svg/tui-ic-fixed-color/alert-warning.svg");
+  --tui-notification-leading-mask: url("./icons/svg/tui-ic-medium/alert.svg");
+}
+
+tui-notification[data-appearance="negative"] {
+  --tui-notification-paint: var(--tui-status-negative-pale);
+  --tui-notification-pressed-paint: var(--tui-status-negative-pale-pressed);
+  --tui-notification-leading-image: url("./icons/svg/tui-ic-fixed-color/alert-negative.svg");
+  --tui-notification-leading-mask: url("./icons/svg/tui-ic-medium/alert.svg");
+}
+
+.tui-notification__surface {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--tui-notification-min-height);
+  margin: 0;
+  padding: 0;
+  padding-inline: var(--tui-notification-start) 16px;
+  border: 0;
+  border-radius: var(--tui-notification-radius);
+  background-color: var(--tui-notification-background, var(--tui-notification-paint));
+  color: var(--tui-notification-color, var(--tui-text-primary));
+  font: var(--tui-notification-font);
+  font-family: var(--tui-notification-font-family);
+  font-synthesis: none;
+  letter-spacing: var(--tui-notification-tracking);
+  text-align: start;
+  text-decoration: none;
+}
+
+:is(button:enabled, a[href]).tui-notification__surface {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:is(button, a[href]).tui-notification__surface:focus-visible {
+  outline: 2px solid var(--tui-border-focus);
+  outline-offset: 2px;
+}
+
+.tui-notification__surface:is(button:enabled, a[href]):active {
+  background-color: color-mix(in srgb,
+    var(--tui-notification-background, var(--tui-notification-paint)),
+    var(--tui-notification-pressed-background, var(--tui-notification-pressed-paint)) var(--tui-notification-pale-press-strength));
+}
+
+.tui-notification__surface:is(button:enabled, a[href]):active:not(:has(> .tui-android-ripple)) {
+  background-image: var(--tui-notification-press-overlay);
+}
+
+.tui-notification__label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  padding-block: var(--tui-notification-text-top) var(--tui-notification-text-bottom);
+  overflow-wrap: anywhere;
+}
+
+.tui-notification__leading {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--tui-notification-leading-size);
+  block-size: var(--tui-notification-leading-size);
+  margin-inline-end: 12px;
+}
+
+.tui-notification__leading:not([data-custom])::before {
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--tui-notification-leading-image) center / contain no-repeat;
+  content: "";
+}
+
+.tui-notification__leading:not([data-custom]):where([data-mask])::before {
+  background: var(--tui-notification-icon-color, var(--tui-text-secondary));
+  mask: var(--tui-notification-leading-mask) center / contain no-repeat;
+}
+
+tui-notification[data-notification-multiline] .tui-notification__leading {
+  align-self: flex-start;
+  margin-block-start: max(0px, calc(var(--tui-notification-text-top) + .5lh - var(--tui-notification-leading-size) / 2));
+}
+
+.tui-notification__trailing {
+  display: grid;
+  flex: none;
+  place-items: center;
+  margin-inline-start: 12px;
+  pointer-events: none;
+}
+
+.tui-notification__chevron {
+  display: block;
+  inline-size: 7px;
+  block-size: 16px;
+  color: var(--tui-text-tertiary);
+}
+
+.tui-notification__chevron:dir(rtl) { scale: -1 1; }
+
+tui-notification[data-icon-scale="large"] .tui-notification__chevron {
+  inline-size: .4375rem;
+  block-size: 1rem;
+}
+
+tui-notification[data-icon-scale="large"] .tui-header__hint {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+}
+
+tui-notification[data-icon-scale="large"] .tui-header__hint::before {
+  inline-size: .75rem;
+  block-size: .75rem;
+}

@@ -1,0 +1,370 @@
+tui-appbar {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+  container: tui-appbar / inline-size;
+  color: var(--tui-text-primary);
+  background: var(--tui-appbar-background, transparent);
+  --tui-appbar-fast: var(--tui-animation-duration-fast, 150ms);
+  --tui-appbar-fastest: var(--tui-animation-duration-fastest, 75ms);
+  --tui-appbar-standard: var(--tui-animation-curve-productive-standard, cubic-bezier(.2, 0, .4, .9));
+  --tui-appbar-enter: var(--tui-animation-curve-expressive-entrance, cubic-bezier(.35, 1.3, .25, 1));
+  --tui-appbar-title-font: 500 1.25rem / 1.4375rem "Roboto";
+  --tui-appbar-subtitle-font: var(--tui-type-ui-m-font);
+}
+
+tui-appbar[data-safe-area] {
+  padding-block-start: var(--tui-appbar-safe-area-top, env(safe-area-inset-top, 0px));
+}
+
+tui-appbar[data-tui-platform="android"][data-scroll-background] {
+  background: color-mix(in srgb, var(--tui-appbar-scroll-fill, var(--tui-background-base))
+    var(--tui-appbar-scroll-progress, 0%), var(--tui-appbar-background, transparent));
+}
+
+.tui-appbar__row {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  min-block-size: 56px;
+  min-inline-size: 0;
+}
+
+.tui-appbar__leading,
+.tui-appbar__actions {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.tui-appbar__leading { grid-column: 1; justify-self: start; }
+.tui-appbar__heading { grid-column: 2; min-inline-size: 0; padding-inline: 16px; }
+.tui-appbar__actions { grid-column: 3; justify-self: end; }
+
+.tui-appbar__leading:empty,
+.tui-appbar__actions:empty,
+tui-appbar [hidden] { display: none !important; }
+
+.tui-appbar__title,
+.tui-appbar__subtitle {
+  display: block;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-synthesis: none;
+}
+
+.tui-appbar__title {
+  font: var(--tui-appbar-title-font);
+  letter-spacing: var(--tui-appbar-title-tracking, 0);
+}
+
+.tui-appbar__subtitle {
+  color: var(--tui-appbar-subtitle-color, var(--tui-text-secondary));
+  font: var(--tui-appbar-subtitle-font);
+  letter-spacing: var(--tui-appbar-subtitle-tracking, 0);
+}
+
+tui-appbar:not([data-tui-platform="ios"]) :is(.tui-appbar__title, .tui-appbar__subtitle)[data-overflow] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5em), transparent);
+}
+
+tui-appbar:not([data-tui-platform="ios"]) :is(.tui-appbar__title, .tui-appbar__subtitle)[data-overflow]:dir(rtl) {
+  mask-image: linear-gradient(to left, #000 calc(100% - 1.5em), transparent);
+}
+
+tui-appbar[data-content-centered] .tui-appbar__row {
+  grid-template-columns: var(--tui-appbar-side-space, 0px) minmax(0, 1fr) var(--tui-appbar-side-space, 0px);
+}
+
+tui-appbar[data-content-centered] .tui-appbar__heading {
+  text-align: center;
+}
+
+.tui-appbar__action {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 56px;
+  margin: 0;
+  padding: 1px 16px 0;
+  border: 0;
+  color: var(--tui-text-action);
+  background: transparent;
+  font: var(--tui-type-ui-l-font);
+  font-synthesis: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tui-appbar__action:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--tui-border-focus);
+  outline-offset: -2px;
+}
+
+tui-appbar:not([data-tui-platform="ios"]) .tui-appbar__action:active:not(:disabled) {
+  color: var(--tui-text-action-hover);
+}
+
+.tui-appbar__action > svg,
+.tui-appbar__action > img { display: block; flex: none; }
+
+.tui-appbar__icon {
+  --tui-icon-size: 24px;
+  mask-image: var(--tui-icon-mask);
+}
+
+.tui-appbar__icon[data-appbar-icon="back"] { --tui-icon-mask: url("./icons/svg/tui-ic-service/back-android.svg"); }
+.tui-appbar__icon[data-appbar-icon="close"] { --tui-icon-mask: url("./icons/svg/tui-ic-service/close-android.svg"); }
+.tui-appbar__icon[data-appbar-icon="star"] { --tui-icon-mask: url("./icons/svg/tui-ic-medium/star.svg"); }
+.tui-appbar__icon[data-appbar-icon="heart"] { --tui-icon-mask: url("./icons/svg/tui-ic-medium-pragmatic/heart.svg"); }
+
+tui-appbar:not([data-tui-platform="ios"]) .tui-appbar__action:has(> :is(svg, img, .tui-icon):not([hidden])) {
+  padding-block-start: 0;
+}
+
+tui-appbar:not([data-tui-platform="ios"]) .tui-appbar__actions[data-layout="icons"] {
+  padding-inline: 4px;
+}
+
+tui-appbar:not([data-tui-platform="ios"]) .tui-appbar__actions[data-layout="icons"] .tui-appbar__action {
+  padding-inline: 12px;
+}
+
+tui-appbar[data-tui-platform="ios"] {
+  --tui-appbar-title-font: 600 1.0625rem / 1.25rem var(--tui-ios-font-text);
+  --tui-appbar-title-tracking: -.025625rem;
+  --tui-appbar-subtitle-font: 400 .8125rem / 1rem var(--tui-ios-font-text);
+  --tui-appbar-subtitle-tracking: var(--tui-type-ui-s-letter-spacing);
+  --tui-background-ios-liquid-glass: #ffffffb3;
+  --tui-background-ios-liquid-glass-glow: #fff;
+  --tui-background-button-ios-liquid-glass-bevel-gradient: linear-gradient(319deg, #fff 4%, #fff 19%, #ffffff1f 40%, #ffffff05 45%, #fff0 48%, #fff0 50%, #fff0 52%, #ffffff05 55%, #ffffff1f 60%, #fff 80%, #fff 96%);
+}
+
+tui-appbar[data-tui-platform="ios"][data-tui-theme="night"],
+[data-tui-theme="night"] tui-appbar[data-tui-platform="ios"]:not([data-tui-theme]) {
+  --tui-background-ios-liquid-glass: #ffffff1a;
+  --tui-background-ios-liquid-glass-glow: #1f1f1fcc;
+  --tui-background-button-ios-liquid-glass-bevel-gradient: linear-gradient(319deg, #fff3 4%, #ffffff1f 19%, #ffffff0a 40%, #ffffff05 45%, #fff0 48%, #fff0 50%, #fff0 52%, #ffffff05 55%, #ffffff0a 60%, #ffffff1f 80%, #fff3 96%);
+}
+
+tui-appbar[data-tui-platform="ios"] .tui-appbar__row {
+  --tui-appbar-screen-padding: 16px;
+  --tui-appbar-text-button-padding: 12px;
+  --tui-appbar-top-padding: var(--tui-appbar-screen-padding);
+  min-block-size: calc(44px + var(--tui-appbar-top-padding) + 10px);
+  padding-block: var(--tui-appbar-top-padding) 10px;
+  padding-inline: var(--tui-appbar-screen-padding);
+}
+
+@container tui-appbar (min-width: 428px) {
+  tui-appbar[data-tui-platform="ios"] .tui-appbar__row {
+    --tui-appbar-screen-padding: 20px;
+    --tui-appbar-text-button-padding: 16px;
+  }
+}
+
+tui-appbar[data-tui-platform="ios"][data-top-indent="off"] .tui-appbar__row {
+  --tui-appbar-top-padding: 0px;
+}
+
+@media (display-mode: standalone) {
+  tui-appbar[data-tui-platform="ios"]:not([data-top-indent="on"]) .tui-appbar__row {
+    --tui-appbar-top-padding: 0px;
+  }
+}
+
+tui-appbar[data-tui-platform="ios"]:not([data-content-centered]) .tui-appbar__leading:not([hidden]):not(:empty) ~ .tui-appbar__heading {
+  padding-inline-start: 16px;
+}
+
+tui-appbar[data-tui-platform="ios"] .tui-appbar__heading {
+  padding-inline: 0;
+}
+
+tui-appbar[data-tui-platform="ios"]:not([data-content-centered]) .tui-appbar__row:has(.tui-appbar__actions:not([hidden]):not(:empty)) .tui-appbar__heading {
+  padding-inline-end: 16px;
+}
+
+tui-appbar[data-tui-platform="ios"][data-content-centered] .tui-appbar__heading {
+  padding-inline: 0;
+}
+
+tui-appbar[data-tui-platform="ios"] .tui-appbar__title {
+  letter-spacing: -.025625rem;
+}
+
+tui-appbar[data-tui-platform="ios"] .tui-appbar__heading:has(.tui-appbar__subtitle:not([hidden]):not(:empty)) .tui-appbar__title {
+  font: 600 .9375rem / 1.125rem var(--tui-ios-font-text);
+  letter-spacing: -.015rem;
+}
+
+tui-appbar[data-tui-platform="ios"] :is(.tui-appbar__title, .tui-appbar__subtitle)[data-overflow] {
+  text-overflow: ellipsis;
+}
+
+tui-appbar[data-tui-platform="ios"] .tui-appbar__actions { gap: 12px; }
+
+tui-appbar[data-tui-platform="ios"] .tui-appbar__action {
+  min-block-size: 44px;
+  padding: 0 var(--tui-appbar-text-button-padding, 12px);
+  border-radius: 44px;
+  color: var(--tui-text-ios-liquid-glass, var(--tui-text-primary));
+  font: 500 1.0625rem / 1.25rem var(--tui-ios-font-text);
+  letter-spacing: -.025625rem;
+}
+
+tui-appbar[data-tui-platform="ios"] .tui-appbar__action:has(> :is(svg, img, .tui-icon):not([hidden])) {
+  padding-inline: 10px;
+}
+
+tui-appbar[data-tui-platform="ios"] .tui-appbar__actions[data-layout="grouped"] {
+  position: relative;
+  flex-wrap: nowrap;
+  gap: 4px;
+  border-radius: 44px;
+}
+
+tui-appbar[data-tui-platform="ios"] :is(.tui-appbar__leading, .tui-appbar__actions:not([data-layout="grouped"])) > .tui-appbar__action,
+tui-appbar[data-tui-platform="ios"] .tui-appbar__actions[data-layout="grouped"] {
+  z-index: 0;
+  background: var(--tui-background-ios-liquid-glass);
+  -webkit-backdrop-filter: blur(4px) saturate(1.3) brightness(1.05);
+  backdrop-filter: blur(4px) saturate(1.3) brightness(1.05);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 9%),
+    inset 0 0 8px color-mix(in srgb, var(--tui-appbar-glow, var(--tui-background-ios-liquid-glass-glow)) 10%, transparent);
+  transition: transform var(--tui-appbar-fast) var(--tui-appbar-enter),
+    background-color var(--tui-appbar-fast) var(--tui-appbar-standard),
+    filter var(--tui-appbar-fast) var(--tui-appbar-standard), color var(--tui-appbar-fastest) ease,
+    box-shadow var(--tui-appbar-fastest) ease, backdrop-filter var(--tui-appbar-fastest) ease;
+}
+
+tui-appbar[data-tui-platform="ios"] :is(.tui-appbar__leading, .tui-appbar__actions:not([data-layout="grouped"])) > .tui-appbar__action:active:not(:disabled),
+tui-appbar[data-tui-platform="ios"] .tui-appbar__actions[data-layout="grouped"]:has(.tui-appbar__action:active:not(:disabled)) {
+  z-index: 2;
+  transform: scale(1.25);
+  filter: brightness(1.5);
+  background-color: transparent;
+}
+
+tui-appbar[data-tui-platform="ios"] :is(.tui-appbar__leading, .tui-appbar__actions:not([data-layout="grouped"])) > .tui-appbar__action::before,
+tui-appbar[data-tui-platform="ios"] :is(.tui-appbar__leading, .tui-appbar__actions:not([data-layout="grouped"])) > .tui-appbar__action::after,
+tui-appbar[data-tui-platform="ios"] .tui-appbar__actions[data-layout="grouped"]::before,
+tui-appbar[data-tui-platform="ios"] .tui-appbar__actions[data-layout="grouped"]::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+}
+
+tui-appbar[data-tui-platform="ios"] :is(.tui-appbar__leading, .tui-appbar__actions:not([data-layout="grouped"])) > .tui-appbar__action::before,
+tui-appbar[data-tui-platform="ios"] .tui-appbar__actions[data-layout="grouped"]::before {
+  z-index: -1;
+  background: rgb(from var(--tui-background-ios-liquid-glass) r g b / .3);
+  opacity: 0;
+  transition: opacity var(--tui-appbar-fast) var(--tui-appbar-standard);
+}
+
+tui-appbar[data-tui-platform="ios"] :is(.tui-appbar__leading, .tui-appbar__actions:not([data-layout="grouped"])) > .tui-appbar__action:active:not(:disabled)::before,
+tui-appbar[data-tui-platform="ios"] .tui-appbar__actions[data-layout="grouped"]:has(.tui-appbar__action:active:not(:disabled))::before {
+  opacity: 1;
+}
+
+tui-appbar[data-tui-platform="ios"] .tui-appbar__action::after,
+tui-appbar[data-tui-platform="ios"] .tui-appbar__actions[data-layout="grouped"]::after {
+  padding: 1px;
+  background: var(--tui-background-button-ios-liquid-glass-bevel-gradient);
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-origin: content-box, border-box;
+  mask-clip: content-box, border-box;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  filter: brightness(1.05);
+}
+
+tui-appbar .tui-appbar__action:disabled {
+  color: var(--tui-text-tertiary);
+  cursor: default;
+}
+
+.tui-appbar__scroll-effect {
+  position: absolute;
+  z-index: 0;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 120px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms linear;
+}
+
+tui-appbar[data-scroll-effect="always"] .tui-appbar__scroll-effect,
+tui-appbar[data-scroll-effect="auto"][data-scrolled] .tui-appbar__scroll-effect { opacity: 1; }
+
+.tui-appbar__scroll-effect > span {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: calc(-1 * var(--tui-appbar-blur-step));
+  block-size: calc(120px - 6px * var(--tui-appbar-blur-step));
+  -webkit-backdrop-filter: blur(calc(.06px * var(--tui-appbar-blur-step)));
+  backdrop-filter: blur(calc(.06px * var(--tui-appbar-blur-step)));
+}
+
+.tui-appbar__scroll-effect::after {
+  position: absolute;
+  inset: 0;
+  background: var(--tui-appbar-scroll-fill, var(--tui-background-base));
+  mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / .98) 10%, rgb(0 0 0 / .92) 20%,
+    rgb(0 0 0 / .82) 30%, rgb(0 0 0 / .68) 40%, rgb(0 0 0 / .5) 50%, rgb(0 0 0 / .32) 60%,
+    rgb(0 0 0 / .18) 70%, rgb(0 0 0 / .08) 80%, rgb(0 0 0 / .02) 90%, transparent);
+  content: "";
+}
+
+tui-appbar[data-scroll-overlay="off"] .tui-appbar__scroll-effect::after { content: none; }
+
+tui-appbar[data-title-on-scroll] .tui-appbar__heading {
+  transition: opacity var(--tui-appbar-fast) var(--tui-appbar-standard);
+}
+
+tui-appbar[data-tui-platform="ios"][data-title-on-scroll] .tui-appbar__heading {
+  transition: opacity 500ms ease, filter 500ms ease;
+}
+
+tui-appbar[data-title-on-scroll]:not([data-scrolled]) .tui-appbar__heading {
+  opacity: 0;
+  visibility: hidden;
+}
+
+tui-appbar[data-tui-platform="ios"][data-title-on-scroll]:not([data-scrolled]) .tui-appbar__heading {
+  filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  tui-appbar .tui-appbar__action,
+  tui-appbar .tui-appbar__action::before,
+  tui-appbar .tui-appbar__actions,
+  tui-appbar .tui-appbar__actions::before,
+  tui-appbar .tui-appbar__heading,
+  tui-appbar .tui-appbar__scroll-effect { transition: none !important; }
+
+  tui-appbar[data-tui-platform="ios"] :is(.tui-appbar__leading, .tui-appbar__actions:not([data-layout="grouped"])) > .tui-appbar__action:active:not(:disabled),
+  tui-appbar[data-tui-platform="ios"] .tui-appbar__actions[data-layout="grouped"]:has(.tui-appbar__action:active:not(:disabled)) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tui-appbar__action { border: 1px solid ButtonText; }
+}

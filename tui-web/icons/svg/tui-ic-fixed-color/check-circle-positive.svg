@@ -1,0 +1,12 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tui-ic-fixed-color / check-circle-positive">
+<path id="Background" d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_11_27362)"/>
+<path id="Foreground" d="M10.9378 16.5509L18.0089 9.47985L17.6351 9.10605C16.7481 8.21906 15.31 8.21904 14.423 9.10601L10.9378 12.5911L9.78614 11.4395C8.89912 10.5524 7.46097 10.5525 6.57398 11.4395L6.2002 11.8133L10.9378 16.5509Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_11_27362" x1="5" y1="5" x2="19" y2="19" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0CBC37"/>
+<stop offset="1" stop-color="#0CBC37" stop-opacity="0.65"/>
+</linearGradient>
+</defs>
+</svg>

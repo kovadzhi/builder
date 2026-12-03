@@ -1,0 +1,206 @@
+:root,
+[data-tui-platform="ios"] {
+  --tui-selection-ios-glyph: inline;
+  --tui-selection-android-glyph: none;
+  --tui-selection-empty-disabled: color-mix(in srgb, var(--tui-background-neutral-3) 50%, transparent);
+  --tui-selection-radio-inset: 0px;
+  --tui-selection-radio-stroke: 1px;
+  --tui-selection-radio-glyph: inline;
+  --tui-selection-radio-dot: 0px;
+  --tui-selection-radio-fill: var(--tui-background-accent-2);
+  --tui-selection-radio-disabled-fill: var(--tui-background-neutral-3);
+  --tui-selection-radio-disabled-edge: var(--tui-selection-empty-disabled);
+  --tui-selection-switch-width: 64px;
+  --tui-selection-switch-height: 28px;
+  --tui-selection-switch-track-inset: 0px;
+  --tui-selection-switch-track: var(--tui-background-neutral-3);
+  --tui-selection-switch-track-active: var(--tui-background-accent-2);
+  --tui-selection-switch-track-disabled: var(--tui-background-neutral-1);
+  --tui-switch-knob-width: 39px;
+  --tui-switch-knob-height: 24px;
+  --tui-selection-switch-knob-inset: 2px;
+  --tui-selection-switch-knob: var(--tui-text-primary-on-dark);
+  --tui-selection-switch-knob-active: var(--tui-selection-switch-knob);
+  --tui-selection-switch-knob-shadow: none;
+  --tui-selection-switch-active-disabled: color-mix(in srgb, var(--tui-background-accent-2) 50%, transparent);
+  --tui-selection-switch-disabled-opacity: 1;
+}
+
+[data-tui-platform="android"] {
+  --tui-selection-ios-glyph: none;
+  --tui-selection-android-glyph: inline;
+  --tui-selection-empty-disabled: var(--tui-background-neutral-2);
+  --tui-selection-radio-inset: 2px;
+  --tui-selection-radio-stroke: 2px;
+  --tui-selection-radio-glyph: none;
+  --tui-selection-radio-dot: 10px;
+  --tui-selection-radio-fill: transparent;
+  --tui-selection-radio-disabled-fill: transparent;
+  --tui-selection-radio-disabled-edge: var(--tui-background-neutral-1-pressed);
+  --tui-selection-switch-width: 40px;
+  --tui-selection-switch-height: 24px;
+  --tui-selection-switch-track-inset: 5px 3px;
+  /* Android system-switch uses literal paints for its unselected track and knob. */
+  --tui-selection-switch-track: rgb(128 128 128 / 62%);
+  --tui-selection-switch-track-active: color-mix(in srgb, var(--tui-background-accent-2) 50%, transparent);
+  --tui-selection-switch-track-disabled: #b0b0b0;
+  --tui-switch-knob-width: 20px;
+  --tui-switch-knob-height: 20px;
+  --tui-selection-switch-knob-inset: 0px;
+  --tui-selection-switch-knob: #ececec;
+  --tui-selection-switch-knob-active: var(--tui-background-accent-2);
+  --tui-selection-switch-knob-shadow: 0 1px 1px rgb(0 0 0 / 23.76%), 0 0 1px rgb(0 0 0 / 12%);
+  --tui-selection-switch-active-disabled: var(--tui-selection-switch-track-active);
+  --tui-selection-switch-disabled-opacity: .5;
+}
+
+tui-selection {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: 22px;
+  min-block-size: 22px;
+  vertical-align: middle;
+}
+
+tui-selection:has(> input[role="switch"]) {
+  min-inline-size: var(--tui-selection-switch-width);
+  min-block-size: var(--tui-selection-switch-height);
+}
+
+tui-selection > input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+tui-selection > input:disabled { cursor: default; }
+
+.tui-selection__indicator {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 100px;
+  pointer-events: none;
+  color: var(--tui-text-primary-on-dark);
+  --tui-selection-edge: var(--tui-background-neutral-4);
+  --tui-selection-fill: var(--tui-background-accent-2);
+}
+
+tui-selection > input:focus-visible + .tui-selection__indicator {
+  outline: 2px solid var(--tui-border-focus);
+  outline-offset: 3px;
+}
+
+tui-selection > input:disabled + .tui-selection__indicator {
+  --tui-selection-edge: var(--tui-selection-empty-disabled);
+  --tui-selection-fill: var(--tui-background-neutral-3);
+}
+
+tui-selection > input:not([role="switch"]) + .tui-selection__indicator::before {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--tui-selection-edge);
+  border-radius: inherit;
+  content: "";
+}
+
+tui-selection > input[type="radio"] + .tui-selection__indicator::before {
+  inset: var(--tui-selection-radio-inset);
+  border-width: var(--tui-selection-radio-stroke);
+}
+
+tui-selection > input[type="checkbox"]:not([role="switch"]):is(:checked, :indeterminate) + .tui-selection__indicator::before,
+tui-selection > input[type="radio"]:checked + .tui-selection__indicator::before {
+  border-color: var(--tui-selection-fill);
+}
+
+tui-selection > input[type="checkbox"]:not([role="switch"]):is(:checked, :indeterminate) + .tui-selection__indicator::before {
+  border: 0;
+  background: var(--tui-selection-fill);
+}
+
+tui-selection > input[type="radio"]:checked + .tui-selection__indicator::after {
+  inline-size: var(--tui-selection-radio-dot);
+  block-size: var(--tui-selection-radio-dot);
+  border-radius: 100px;
+  background: var(--tui-selection-fill);
+  content: "";
+}
+
+.tui-selection__glyph {
+  position: absolute;
+  display: none;
+}
+
+.tui-selection__glyph use[data-glyph-platform="ios"] { display: var(--tui-selection-ios-glyph); }
+.tui-selection__glyph use[data-glyph-platform="android"] { display: var(--tui-selection-android-glyph); }
+
+tui-selection > input[type="checkbox"]:checked:not(:indeterminate) + .tui-selection__indicator .tui-selection__glyph--check,
+tui-selection > input[type="checkbox"]:indeterminate + .tui-selection__indicator .tui-selection__glyph--mixed {
+  display: block;
+}
+
+tui-selection > input[type="radio"]:checked + .tui-selection__indicator .tui-selection__glyph--check {
+  display: var(--tui-selection-radio-glyph);
+}
+
+tui-selection > input[type="radio"]:disabled + .tui-selection__indicator {
+  --tui-selection-edge: var(--tui-selection-radio-disabled-edge);
+}
+
+tui-selection > input[type="radio"]:checked + .tui-selection__indicator::before {
+  background: var(--tui-selection-radio-fill);
+}
+
+tui-selection > input[type="radio"]:checked:disabled + .tui-selection__indicator::before {
+  background: var(--tui-selection-radio-disabled-fill);
+}
+
+tui-selection > input[role="switch"] + .tui-selection__indicator::before,
+tui-selection > input[role="switch"] + .tui-selection__indicator::after {
+  position: absolute;
+  border-radius: inherit;
+  content: "";
+}
+
+tui-selection > input[role="switch"] + .tui-selection__indicator::before {
+  inset: var(--tui-selection-switch-track-inset);
+  background: var(--tui-switch-track, var(--tui-selection-switch-track));
+}
+
+tui-selection > input[role="switch"] + .tui-selection__indicator::after {
+  inset-inline-start: var(--tui-selection-switch-knob-inset);
+  inset-block: 0;
+  margin-block: auto;
+  inline-size: var(--tui-switch-knob-width);
+  block-size: var(--tui-switch-knob-height);
+  background: var(--tui-switch-knob, var(--tui-selection-switch-knob));
+  box-shadow: var(--tui-selection-switch-knob-shadow);
+}
+
+tui-selection > input[role="switch"]:disabled + .tui-selection__indicator {
+  --tui-switch-track: var(--tui-selection-switch-track-disabled);
+  opacity: var(--tui-selection-switch-disabled-opacity);
+}
+
+tui-selection > input[role="switch"]:checked + .tui-selection__indicator {
+  --tui-switch-track: var(--tui-selection-switch-track-active);
+  --tui-switch-knob: var(--tui-selection-switch-knob-active);
+}
+
+tui-selection > input[role="switch"]:checked:disabled + .tui-selection__indicator {
+  --tui-switch-track: var(--tui-selection-switch-active-disabled);
+}
+
+tui-selection > input[role="switch"]:checked + .tui-selection__indicator::after {
+  inset-inline: auto var(--tui-selection-switch-knob-inset);
+}

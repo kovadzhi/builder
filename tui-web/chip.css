@@ -1,0 +1,225 @@
+:root,
+[data-tui-platform="ios"] {
+  --tui-chip-font-family: var(--tui-ios-font-text);
+  --tui-chip-android-press: initial;
+  --tui-chip-press-with-ripple: initial;
+  --tui-chip-line-height: 16px;
+}
+
+[data-tui-platform="android"] {
+  --tui-chip-font-family: "Roboto";
+  --tui-chip-android-press: var(--tui-service-android-ripple);
+  --tui-chip-press-with-ripple: transparent;
+  --tui-chip-line-height: 15px;
+}
+
+tui-chip-group,
+tui-chip[data-size="small"] {
+  --tui-chip-height: 30px;
+  --tui-chip-padding: 7px;
+}
+
+:is(tui-chip, tui-chip-group)[data-size="medium"] {
+  --tui-chip-height: 36px;
+  --tui-chip-padding: 10px;
+}
+
+tui-chip {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+  min-inline-size: 0;
+  max-inline-size: min(100%, var(--tui-chip-max-width, 300px));
+  min-block-size: calc(var(--tui-chip-height, 30px) + max(0px, 1lh - var(--tui-chip-line-height)));
+  border-radius: 30px;
+  color: var(--tui-chip-custom-ink, var(--tui-chip-ink));
+  background: var(--tui-chip-custom-fill, var(--tui-chip-fill));
+  font: var(--tui-type-ui-s-bold-font);
+  font-family: var(--tui-chip-font-family);
+  letter-spacing: var(--tui-type-ui-s-bold-letter-spacing);
+  transition: background-color var(--tui-duration-fast) var(--tui-curve-productive-standard),
+    color var(--tui-duration-fast) var(--tui-curve-productive-standard);
+  --tui-chip-inset: var(--tui-chip-padding, 7px);
+  --tui-chip-gap: 4px;
+  --tui-chip-fill: var(--tui-background-neutral-1);
+  --tui-chip-pressed: var(--tui-background-neutral-1-pressed);
+  --tui-chip-ink: var(--tui-text-primary);
+}
+
+tui-chip[data-appearance="floating"] {
+  --tui-chip-fill: var(--tui-background-elevation-1);
+  --tui-chip-pressed: var(--tui-background-base-alt);
+  box-shadow: 0 5px 20px rgb(0 0 0 / 10%);
+}
+
+[data-tui-theme="night"] tui-chip[data-appearance="floating"] { box-shadow: none; }
+
+tui-chip:is([data-appearance="accent"], :has(.tui-chip__control:checked),
+  :has(> .tui-chip__action[aria-pressed="true"])) {
+  --tui-chip-fill: var(--tui-background-accent-2);
+  --tui-chip-pressed: var(--tui-background-accent-2-pressed);
+  --tui-chip-ink: var(--tui-text-primary-on-dark);
+}
+
+.tui-chip__action,
+.tui-chip__remove {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  min-block-size: 100%;
+  margin: 0;
+  padding: 2px var(--tui-chip-inset);
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tui-chip__action { flex: 1 1 auto; gap: var(--tui-chip-gap); }
+.tui-chip__remove { flex: none; padding-inline-start: var(--tui-chip-gap); }
+
+.tui-chip__action:has(> .tui-chip__labels):not(:has(> .tui-chip__leading)) {
+  padding-inline-start: calc(var(--tui-chip-inset) + var(--tui-chip-gap));
+}
+
+.tui-chip__action:has(> .tui-chip__labels):not(:has(> .tui-chip__trailing)) {
+  padding-inline-end: calc(var(--tui-chip-inset) + var(--tui-chip-gap));
+}
+
+.tui-chip__action:has(> tui-avatar.tui-chip__leading) {
+  padding-inline-start: calc(var(--tui-chip-inset) - var(--tui-chip-gap));
+}
+
+tui-chip:has(> .tui-chip__remove) > .tui-chip__action { padding-inline-end: 0; }
+tui-chip:has(.tui-chip__badge) > .tui-chip__remove { padding-inline-start: 2px; }
+
+:is(button:enabled, a[href], label:has(.tui-chip__control:enabled)).tui-chip__action,
+button:enabled.tui-chip__remove { cursor: pointer; }
+
+tui-chip:has(> .tui-chip__action:is(:disabled, [aria-disabled="true"]), > .tui-chip__action .tui-chip__control:disabled) {
+  opacity: .5;
+}
+
+.tui-chip__control {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+tui-chip:focus-visible,
+.tui-chip__action:focus-visible,
+.tui-chip__action:has(.tui-chip__control:focus-visible),
+.tui-chip__remove:focus-visible {
+  outline: 2px solid var(--tui-border-focus);
+  outline-offset: -2px;
+}
+
+tui-chip:not([data-press="scale"]) > .tui-chip__action:is(button:enabled, a[href], label:has(.tui-chip__control:enabled)):active {
+  background: var(--tui-chip-custom-pressed, var(--tui-chip-android-press, var(--tui-chip-pressed)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  tui-chip:not([data-press="scale"]) > .tui-chip__action:has(> .tui-android-ripple):active {
+    background: var(--tui-chip-press-with-ripple, var(--tui-chip-pressed));
+  }
+
+  tui-chip[data-press="scale"] {
+    transition: scale var(--tui-duration-fast) var(--tui-curve-productive-standard),
+      background-color var(--tui-duration-fast) var(--tui-curve-productive-standard),
+      color var(--tui-duration-fast) var(--tui-curve-productive-standard);
+  }
+
+  tui-chip[data-press="scale"]:has(> .tui-chip__action:is(button:enabled, a[href], label):active):not(:has(.tui-chip__control:disabled)) {
+    scale: .95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  tui-chip { transition: none; }
+}
+
+.tui-chip__labels {
+  display: grid;
+  min-inline-size: 0;
+  align-items: baseline;
+  gap: var(--tui-chip-gap);
+}
+
+.tui-chip__labels:has(> .tui-chip__label + .tui-chip__label) {
+  grid-template-columns: minmax(30%, 1fr) fit-content(calc(70% - var(--tui-chip-gap)));
+}
+
+.tui-chip__labels[data-priority="start"]:has(> .tui-chip__label + .tui-chip__label) {
+  grid-template-columns: fit-content(calc(70% - var(--tui-chip-gap))) minmax(30%, 1fr);
+}
+
+.tui-chip__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tui-chip__label[data-overflow] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5em), transparent);
+}
+
+.tui-chip__label[data-overflow]:dir(rtl) {
+  mask-image: linear-gradient(to left, #000 calc(100% - 1.5em), transparent);
+}
+
+.tui-chip__badge,
+.tui-chip__leading,
+.tui-chip__trailing,
+.tui-chip__remove svg { flex: none; }
+
+.tui-chip__icon {
+  display: block;
+  inline-size: var(--tui-chip-icon-width, var(--tui-chip-icon-size, 16px));
+  block-size: var(--tui-chip-icon-size, 16px);
+}
+
+tui-chip[data-icon-scale="large"] {
+  --tui-chip-icon-size: 20px;
+}
+
+tui-chip[data-skeleton] {
+  background: var(--tui-service-skeleton);
+  box-shadow: none;
+}
+
+tui-chip[data-skeleton] > * { visibility: hidden; }
+
+tui-chip-group { display: block; min-inline-size: 0; }
+
+.tui-chip-group__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  padding: var(--tui-chip-group-block-padding, 8px) var(--tui-chip-group-inline-padding, 16px);
+}
+
+tui-chip-group[data-layout="scroll"] > .tui-chip-group__items {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+tui-chip-group[data-align="center"] .tui-chip-group__items { justify-content: safe center; }
+
+.tui-chip-group__items > [data-chip-overflow],
+tui-chip-group tui-chip[hidden] { display: none; }
+
